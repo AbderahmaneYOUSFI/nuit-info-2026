@@ -1,6 +1,7 @@
+/* En bas, au-dessus du bouton 🚆 et du bouton principal : le bandeau réseau reste visible en haut. */
 .crossing-toasts {
   position: fixed;
-  top: 0.75rem;
+  bottom: calc(1rem + 72px + 68px);
   left: 50%;
   z-index: 50;
   display: grid;
