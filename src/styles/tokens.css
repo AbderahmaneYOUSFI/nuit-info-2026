@@ -11,6 +11,11 @@
   --algue: #1fb88a;
   --bordure: rgb(6 40 61 / 0.08);
 
+  /* En-tête : texte blanc lisible (contraste ≥ 3,7 sur tout le dégradé) */
+  --hero-haut: #0091b0;
+  --hero-bas: #007f99;
+  --hero-lueur: transparent;
+
   /* Formes */
   --rayon-s: 10px;
   --rayon-m: 18px;
@@ -32,4 +37,8 @@
   --lagon-fonce: #8cefff;
   --bordure: rgb(140 239 255 / 0.15);
   --ombre: 0 6px 0 rgb(0 0 0 / 0.35);
+  /* En-tête du tunnel : eaux profondes, titre légèrement bioluminescent */
+  --hero-haut: #0e4a6b;
+  --hero-bas: #062a40;
+  --hero-lueur: rgb(63 224 255 / 0.55);
 }
