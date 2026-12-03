@@ -63,6 +63,34 @@ describe('App', () => {
     vi.useRealTimers()
   })
 
+  it('passe en mode tunnel et en anglais depuis le panneau de démo 🚆', () => {
+    renderApp()
+    fireEvent.click(screen.getByRole('button', { name: /Ouvrir le panneau de démo/ }))
+    fireEvent.click(screen.getByRole('button', { name: '🟣 Tunnel' }))
+    expect(document.documentElement.dataset.theme).toBe('dark')
+    fireEvent.click(screen.getByRole('button', { name: '🇬🇧 Contrôle UK' }))
+    expect(screen.getByRole('heading', { name: 'New session' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: '🇫🇷 Back to France' }))
+    expect(screen.getByRole('heading', { name: 'Nouvelle session' })).toBeInTheDocument()
+    delete document.documentElement.dataset.theme
+  })
+
+  it('agite la vague pendant les remous et ouvre le quiz à la pause en famille', () => {
+    vi.useFakeTimers()
+    const { container } = renderApp()
+    fireEvent.click(screen.getByRole('button', { name: /Ouvrir le panneau de démo/ }))
+    fireEvent.click(screen.getByRole('button', { name: '🌊 Remous' }))
+    expect(document.body.classList.contains('remous')).toBe(true)
+    expect(container.querySelector('.wave')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: '🎲 Pause en famille' }))
+    expect(screen.getByRole('dialog', { name: /Quiz Océan propre/ })).toBeInTheDocument()
+    act(() => {
+      vi.advanceTimersByTime(2000)
+    })
+    expect(document.body.classList.contains('remous')).toBe(false)
+    vi.useRealTimers()
+  })
+
   it('affiche le bandeau hors connexion quand le réseau tombe', () => {
     renderApp()
     act(() => {

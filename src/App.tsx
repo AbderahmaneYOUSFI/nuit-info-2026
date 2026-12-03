@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import type { SurfSession } from './domain/surfSession'
+import { CrossingLayer } from './features/crossing/CrossingLayer'
 import { NetworkBanner } from './features/crossing/NetworkBanner'
+import { useEurotunnel } from './features/crossing/useEurotunnel'
 import { SessionForm } from './features/session/SessionForm'
 import { useT } from './i18n/useT'
-import { useNetworkStatus } from './offline/useNetworkStatus'
 import { Wave } from './ui/Wave'
 import './App.css'
 
@@ -11,8 +12,10 @@ const SPLASH_MS = 900
 
 function App() {
   const { t } = useT()
-  const networkStatus = useNetworkStatus()
-  // En attendant le stockage hors connexion, les sessions vivent en mémoire.
+  // Défi Eurotunnel : réseau, stockage local + envoi, traversée et quiz.
+  const eurotunnel = useEurotunnel()
+  const { networkStatus, recordSession } = eurotunnel
+  // Compteur de la visite en cours ; les sessions elles-mêmes sont gardées dans IndexedDB.
   const [sessions, setSessions] = useState<SurfSession[]>([])
   const [splash, setSplash] = useState(false)
 
@@ -24,6 +27,7 @@ function App() {
 
   const handleSubmit = (session: SurfSession) => {
     setSessions((current) => [...current, session])
+    recordSession(session)
     setSplash(true)
   }
 
@@ -35,7 +39,7 @@ function App() {
           {t('app.title')} <span aria-hidden="true">🏄</span>
         </h1>
         <p className="hero__tagline">{t('app.tagline')}</p>
-        <Wave splash={splash} />
+        <Wave splash={splash} amplitude={eurotunnel.crossing.remous ? 2 : 1} />
       </header>
 
       <main className="page">
@@ -45,6 +49,7 @@ function App() {
         )}
         <SessionForm onSubmit={handleSubmit} />
       </main>
+      <CrossingLayer eurotunnel={eurotunnel} />
     </>
   )
 }
