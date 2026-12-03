@@ -248,6 +248,28 @@
       "NNW": "NNW"
     }
   },
+  "surfrider": {
+    "title": "For Surfrider",
+    "intro": "What your sessions tell about water quality.",
+    "empty": "No data to report yet: every session counts!",
+    "keyFigures": "Key figures",
+    "sessions": "Sessions",
+    "exposure": "Time in the water",
+    "exposureValue": "{hours} h {minutes} min",
+    "average": "{minutes} min on average",
+    "symptomRate": "Sessions with symptoms",
+    "symptomRateValue": "{rate}%",
+    "bySpot": "Sessions per spot 📍",
+    "spotLabel": "{spot}, {city}",
+    "pollution": "Most reported pollution 👀",
+    "noPollution": "No pollution reported, the water looks clean 🤙",
+    "symptoms": "Reported symptoms 🩺",
+    "noSymptom": "No symptoms reported 💪",
+    "export": "Export anonymised CSV 📤",
+    "exportNote": "No personal data: no name, no identifier.",
+    "exported": "File {fileName} ready ✅",
+    "exportFailed": "The export didn’t work, try again."
+  },
   "nav": {
     "label": "Main navigation",
     "session": "🏄 Log",

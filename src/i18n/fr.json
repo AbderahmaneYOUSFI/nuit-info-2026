@@ -248,6 +248,28 @@
       "NNW": "NNO"
     }
   },
+  "surfrider": {
+    "title": "Côté Surfrider",
+    "intro": "Ce que tes sessions racontent sur la qualité de l’eau.",
+    "empty": "Pas encore de données à remonter : chaque session compte !",
+    "keyFigures": "Chiffres clés",
+    "sessions": "Sessions",
+    "exposure": "Temps dans l’eau",
+    "exposureValue": "{hours} h {minutes} min",
+    "average": "{minutes} min en moyenne",
+    "symptomRate": "Sessions avec symptômes",
+    "symptomRateValue": "{rate} %",
+    "bySpot": "Sessions par spot 📍",
+    "spotLabel": "{spot}, {city}",
+    "pollution": "Pollutions les plus signalées 👀",
+    "noPollution": "Aucune pollution signalée, l’eau a l’air propre 🤙",
+    "symptoms": "Symptômes déclarés 🩺",
+    "noSymptom": "Aucun symptôme déclaré 💪",
+    "export": "Exporter en CSV anonymisé 📤",
+    "exportNote": "Aucune donnée nominative : ni nom, ni identifiant.",
+    "exported": "Fichier {fileName} prêt ✅",
+    "exportFailed": "L’export n’a pas marché, réessaie."
+  },
   "nav": {
     "label": "Navigation principale",
     "session": "🏄 Saisie",

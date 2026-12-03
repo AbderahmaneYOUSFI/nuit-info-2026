@@ -1,0 +1,159 @@
+.surfrider {
+  display: grid;
+  gap: 1rem;
+  color: var(--abysse);
+}
+
+.surfrider__title {
+  font-family: var(--font-titre);
+  font-size: clamp(2rem, 8vw, 3rem);
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.surfrider__intro,
+.surfrider__empty {
+  color: var(--houle);
+  font-size: 1.05rem;
+}
+
+.surfrider__empty {
+  padding: 1.25rem 1rem;
+  background: var(--surface);
+  border: 2px dashed var(--bordure);
+  border-radius: var(--rayon-m);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Chiffres clés : les héros de l'écran */
+.surfrider__figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.surfrider__figure,
+.surfrider__card {
+  padding: 1rem;
+  background: var(--surface);
+  border: 2px solid var(--bordure);
+  border-radius: var(--rayon-m);
+  box-shadow: var(--ombre);
+}
+
+.surfrider__figure dt {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--houle);
+}
+
+.surfrider__figure dd {
+  margin: 0;
+}
+
+.surfrider__figure-value {
+  font-family: var(--font-titre);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--lagon-fonce);
+}
+
+.surfrider__figure-hint {
+  font-size: 0.85rem;
+  color: var(--houle);
+}
+
+.surfrider__card {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.surfrider__card-title {
+  font-family: var(--font-titre);
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.surfrider__card-empty {
+  color: var(--houle);
+}
+
+/* Barres horizontales : libellé et valeur au-dessus, barre en dessous */
+.surfrider__bars {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.surfrider__bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 0.75rem;
+  align-items: baseline;
+}
+
+.surfrider__bar-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.surfrider__bar-count {
+  font-family: var(--font-titre);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.surfrider__bar-track {
+  grid-column: 1 / -1;
+  display: block;
+  height: 0.75rem;
+  background: var(--ecume);
+  border-radius: var(--rayon-pilule);
+  overflow: hidden;
+}
+
+.surfrider__bar-fill {
+  display: block;
+  height: 100%;
+  min-width: 0.75rem;
+  background: var(--lagon);
+  border-radius: var(--rayon-pilule);
+}
+
+.surfrider__bar[data-tone='ok'] .surfrider__bar-fill {
+  background: var(--algue);
+}
+
+/* Export */
+.surfrider__export {
+  display: grid;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.surfrider__export .primary-button:focus-visible {
+  outline: 3px solid var(--soleil);
+  outline-offset: 2px;
+}
+
+.surfrider__export-note {
+  font-size: 0.9rem;
+  color: var(--houle);
+}
+
+.surfrider__export-status {
+  min-height: 1.4em;
+  font-weight: 700;
+}
+
+/* Texte foncé (contraste) et repère corail pour l'erreur */
+.surfrider__export-status[data-kind='error'] {
+  padding-left: 0.5rem;
+  border-left: 4px solid var(--corail);
+}
