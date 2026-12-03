@@ -34,6 +34,7 @@ function state(overrides: {
       acknowledgeSynced: vi.fn(),
     },
     recordSession: vi.fn(),
+    sessions: [],
     quizOpen: overrides.quizOpen ?? false,
     openQuiz: vi.fn(),
     closeQuiz: vi.fn(),

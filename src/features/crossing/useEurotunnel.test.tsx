@@ -52,6 +52,7 @@ describe('useEurotunnel', () => {
     await waitFor(() => expect(result.current.eurotunnel.sync.lastSyncedCount).toBe(1))
     expect(result.current.eurotunnel.sync.pending).toBe(0)
     expect(sender.sent).toEqual([SESSION])
+    expect(result.current.eurotunnel.sessions).toEqual([SESSION])
   })
 
   it('ouvre le quiz à la pause en famille et le referme', () => {
