@@ -69,6 +69,19 @@ Les tests vivent à côté du code (`x.ts` et `x.test.ts`). Toute logique qui pe
 
 `react-composant` et `tests-frontend` mentionnent Tailwind et framer-motion : ici on utilise du **CSS natif** et **`motion`** (même API, import `motion/react`).
 
+## Sous-agents (`.claude/agents/`)
+
+| Agent | Périmètre (dossiers où il écrit) |
+|---|---|
+| `dev-domaine` | `src/domain/` : modèle Surfrider, validation, calculs, en TDD |
+| `dev-ui` | `src/features/`, `src/ui/` : écrans fun et animés |
+| `dev-offline` | `src/offline/`, `src/i18n/`, `src/features/quiz/`, `src/features/crossing/` : défi Eurotunnel |
+| `relecteur-qualite` | lecture seule : relit les changements comme SonarCloud avant un commit |
+
+- Les périmètres sont séparés pour que plusieurs agents travaillent **en parallèle** sans se marcher dessus. `src/App.tsx` est partagé : edits minimaux seulement.
+- Ordre conseillé pour une fonctionnalité : `dev-domaine` (logique), puis `dev-ui` (écran), puis `relecteur-qualite`, puis commit.
+- **Les agents ne committent jamais.** La session principale vérifie (lint, tests, build), committe un changement logique à la fois et pousse, pour garder un historique régulier pour Toyota.
+
 ## Pièges connus
 
 - Vitest tourne sans `globals` : le nettoyage du DOM entre deux tests est fait dans `src/test/setup.ts`. Ne pas le retirer.
