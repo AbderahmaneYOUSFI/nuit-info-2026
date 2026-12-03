@@ -62,8 +62,11 @@ export function useSync({ storage, sender, status, now = Date.now }: UseSyncOpti
       sender: current.sender,
       now: current.now(),
     })
+    // On relit la file : une session a pu être saisie pendant le vidage,
+    // `result.remaining` serait alors déjà périmé.
+    const remaining = pendingCount(await current.storage.getQueue())
     if (mounted.current) {
-      setPending(result.remaining)
+      setPending(remaining)
       if (result.sent > 0) setLastSyncedCount(result.sent)
     }
     return result
