@@ -1,0 +1,34 @@
+.wave {
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: clamp(48px, 9vw, 96px);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wave__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.wave__layer {
+  fill: var(--ecume);
+  transform-box: fill-box;
+  animation: wave-drift linear infinite;
+}
+
+@keyframes wave-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave__layer {
+    animation: none;
+  }
+}

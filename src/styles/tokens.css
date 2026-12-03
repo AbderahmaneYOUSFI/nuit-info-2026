@@ -1,0 +1,35 @@
+:root {
+  /* Couleurs */
+  --ecume: #f2fbff;
+  --surface: #ffffff;
+  --abysse: #06283d;
+  --houle: #47657d;
+  --lagon: #00a6c8;
+  --lagon-fonce: #007f99;
+  --soleil: #ffc145;
+  --corail: #ff5d73;
+  --algue: #1fb88a;
+  --bordure: rgb(6 40 61 / 0.08);
+
+  /* Formes */
+  --rayon-s: 10px;
+  --rayon-m: 18px;
+  --rayon-pilule: 999px;
+  --ombre: 0 6px 0 rgb(6 40 61 / 0.12);
+
+  /* Typographie */
+  --font-titre: 'Fredoka Variable', system-ui, sans-serif;
+  --font-texte: 'Nunito Variable', system-ui, sans-serif;
+}
+
+/* Mode tunnel (défi Eurotunnel) : sombre et bioluminescent */
+[data-theme='dark'] {
+  --ecume: #031a29;
+  --surface: #0a2b40;
+  --abysse: #e6f7ff;
+  --houle: #9cc3d9;
+  --lagon: #3fe0ff;
+  --lagon-fonce: #8cefff;
+  --bordure: rgb(140 239 255 / 0.15);
+  --ombre: 0 6px 0 rgb(0 0 0 / 0.35);
+}
