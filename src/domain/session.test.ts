@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatDuration, sessionDurationMinutes } from './session'
+import { formatDuration, isValidTime, sessionDurationMinutes } from './session'
 
 describe('sessionDurationMinutes', () => {
   it('calcule la durée entre deux heures de la même journée', () => {
@@ -29,5 +29,19 @@ describe('formatDuration', () => {
   it('refuse une durée négative ou non entière', () => {
     expect(() => formatDuration(-1)).toThrow(RangeError)
     expect(() => formatDuration(1.5)).toThrow(RangeError)
+  })
+})
+
+describe('isValidTime', () => {
+  it('accepte une heure hh:mm entre 00:00 et 23:59', () => {
+    expect(isValidTime('00:00')).toBe(true)
+    expect(isValidTime('23:59')).toBe(true)
+  })
+
+  it('refuse une heure vide, mal formée ou hors limites', () => {
+    expect(isValidTime('')).toBe(false)
+    expect(isValidTime('9:00')).toBe(false)
+    expect(isValidTime('24:00')).toBe(false)
+    expect(isValidTime('12:60')).toBe(false)
   })
 })

@@ -20,8 +20,15 @@ export function formatDuration(minutes: number): string {
   return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`
 }
 
+const TIME_PATTERN = /^([01]\d|2[0-3]):([0-5]\d)$/
+
+/** Indique si une heure est au format "hh:mm" (de 00:00 à 23:59). */
+export function isValidTime(value: string): boolean {
+  return TIME_PATTERN.test(value)
+}
+
 function parseTime(value: string): number {
-  const match = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(value)
+  const match = TIME_PATTERN.exec(value)
   if (!match) {
     throw new RangeError(`Heure invalide : "${value}" (format attendu hh:mm)`)
   }

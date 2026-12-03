@@ -23,7 +23,7 @@ Lis `AGENTS.md`, puis les skills `.claude/skills/tdd/SKILL.md` et `.claude/skill
 - Fréquentation du spot : baigneurs, pratiquants d'activités nautiques, bateaux de pêche, de loisir, à voile (entiers positifs ou nuls).
 - Observations ajoutées par l'équipe : pollution visible (déchets, mousse, couleur anormale, odeur, hydrocarbures) et symptômes après la session (otite, gastro-entérite, irritation de la peau, aucun).
 
-Utilise des unions de chaînes littérales (`type Product = 'creme-solaire' | ...`) et des fonctions de validation qui renvoient `{ ok: true, value } | { ok: false, errors }`, avec des messages d'erreur en français.
+Utilise des unions de chaînes littérales (`type Product = 'creme-solaire' | ...`) et des fonctions de validation qui renvoient `{ ok: true, value } | { ok: false, errors }`. Les erreurs sont des **codes stables** (`'required'`, `'invalid-time'`…), jamais des phrases : l'interface les traduit via `src/i18n/`. Pour la même raison, le domaine n'exporte que des identifiants et des emojis, pas de libellés.
 
 ## Méthode
 
