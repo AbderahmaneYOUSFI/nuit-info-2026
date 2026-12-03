@@ -1,5 +1,22 @@
 import { describe, expect, it } from 'vitest'
-import { QUESTIONS } from './questions'
+import { QUESTIONS, parseQuestion } from './questions'
+
+describe('parseQuestion', () => {
+  const valid = { ...QUESTIONS[0], answers: [...QUESTIONS[0].answers] }
+
+  it('accepte une question valide', () => {
+    expect(parseQuestion(valid)).toEqual(QUESTIONS[0])
+  })
+
+  it('refuse un thème inconnu', () => {
+    expect(() => parseQuestion({ ...valid, theme: 'meteo' })).toThrow(TypeError)
+  })
+
+  it('refuse une bonne réponse hors limites', () => {
+    expect(() => parseQuestion({ ...valid, correctIndex: 9 })).toThrow(RangeError)
+    expect(() => parseQuestion({ ...valid, correctIndex: -1 })).toThrow(RangeError)
+  })
+})
 
 describe('QUESTIONS', () => {
   it('propose une vingtaine de questions', () => {
