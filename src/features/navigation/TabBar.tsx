@@ -1,12 +1,8 @@
 import { motion } from 'motion/react'
 import { useT } from '../../i18n/useT'
 import { ressort } from '../../styles/motion'
+import { SCREENS, type Screen } from './screens'
 import './TabBar.css'
-
-/** Écrans de l'application, dans l'ordre d'une journée de surf. */
-export const SCREENS = ['session', 'spot', 'history', 'badges', 'surfrider'] as const
-
-export type Screen = (typeof SCREENS)[number]
 
 interface TabBarProps {
   current: Screen

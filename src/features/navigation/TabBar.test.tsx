@@ -2,7 +2,8 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { LanguageProvider } from '../../i18n/LanguageProvider'
 import type { Language } from '../../i18n/languageContext'
-import { SCREENS, TabBar, type Screen } from './TabBar'
+import { SCREENS, type Screen } from './screens'
+import { TabBar } from './TabBar'
 
 function renderTabs(current: Screen = 'session', lang: Language = 'fr') {
   const onChange = vi.fn()
