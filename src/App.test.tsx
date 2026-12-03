@@ -12,6 +12,13 @@ function renderApp(lang?: Language) {
   )
 }
 
+function fillValidSession() {
+  fireEvent.change(screen.getByLabelText('Ville'), { target: { value: 'Biarritz' } })
+  fireEvent.change(screen.getByLabelText('Spot'), { target: { value: 'Côte des Basques' } })
+  fireEvent.change(screen.getByLabelText('Entrée dans l’eau'), { target: { value: '09:00' } })
+  fireEvent.change(screen.getByLabelText('Sortie de l’eau'), { target: { value: '10:30' } })
+}
+
 // Le ping réseau du bandeau ne doit jamais sortir de jsdom : il ne répond pas
 // pendant les tests, le bandeau reste donc caché tant que le navigateur se dit en ligne.
 beforeEach(() => {
@@ -23,37 +30,37 @@ afterEach(() => {
 })
 
 describe('App', () => {
-  it('affiche la durée calculée de la session', () => {
+  it('affiche l’en-tête et le formulaire en français par défaut', () => {
     renderApp()
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Surf Tracker')
-    expect(screen.getByRole('status')).toHaveTextContent('01:30')
-  })
-
-  it('met à jour la durée quand on change l’heure de sortie', () => {
-    renderApp()
-    fireEvent.change(screen.getByLabelText('Sortie de l’eau'), { target: { value: '11:00' } })
-    expect(screen.getByRole('status')).toHaveTextContent('02:00')
-  })
-
-  it('affiche --:-- si une heure est vide', () => {
-    renderApp()
-    fireEvent.change(screen.getByLabelText('Entrée dans l’eau'), { target: { value: '' } })
-    expect(screen.getByRole('status')).toHaveTextContent('--:--')
-  })
-
-  it('affiche les textes en français par défaut', () => {
-    renderApp()
     expect(screen.getByText('Tes sessions, la santé de l’océan.')).toBeInTheDocument()
-    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Nouvelle session')
-    expect(screen.getByText('Durée de la session')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Nouvelle session' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Valider ma session/ })).toBeInTheDocument()
   })
 
   it('affiche les textes en anglais quand la langue est en', () => {
     renderApp('en')
-    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('New session')
+    expect(screen.getByRole('heading', { name: 'New session' })).toBeInTheDocument()
     expect(screen.getByLabelText('Into the water')).toBeInTheDocument()
-    expect(screen.getByLabelText('Out of the water')).toBeInTheDocument()
-    expect(screen.getByText('Session length')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Log my session/ })).toBeInTheDocument()
+  })
+
+  it('compte les sessions enregistrées et fait éclabousser la vague', () => {
+    vi.useFakeTimers()
+    const { container } = renderApp()
+    expect(screen.queryByText(/Sessions enregistrées/)).not.toBeInTheDocument()
+
+    fillValidSession()
+    fireEvent.click(screen.getByRole('button', { name: /Valider ma session/ }))
+
+    expect(screen.getByText('Sessions enregistrées cette fois-ci : 1')).toBeInTheDocument()
+    expect(container.querySelector('.wave')).toHaveAttribute('data-splash', 'true')
+
+    act(() => {
+      vi.advanceTimersByTime(1000)
+    })
+    expect(container.querySelector('.wave')).toHaveAttribute('data-splash', 'false')
+    vi.useRealTimers()
   })
 
   it('affiche le bandeau hors connexion quand le réseau tombe', () => {

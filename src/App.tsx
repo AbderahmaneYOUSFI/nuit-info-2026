@@ -1,22 +1,30 @@
-import { useState } from 'react'
-import { formatDuration, sessionDurationMinutes } from './domain/session'
+import { useEffect, useState } from 'react'
+import type { SurfSession } from './domain/surfSession'
 import { NetworkBanner } from './features/crossing/NetworkBanner'
+import { SessionForm } from './features/session/SessionForm'
 import { useT } from './i18n/useT'
 import { useNetworkStatus } from './offline/useNetworkStatus'
 import { Wave } from './ui/Wave'
 import './App.css'
 
+const SPLASH_MS = 900
+
 function App() {
   const { t } = useT()
   const networkStatus = useNetworkStatus()
-  const [start, setStart] = useState('09:00')
-  const [end, setEnd] = useState('10:30')
+  // En attendant le stockage hors connexion, les sessions vivent en mémoire.
+  const [sessions, setSessions] = useState<SurfSession[]>([])
+  const [splash, setSplash] = useState(false)
 
-  let duration: string
-  try {
-    duration = formatDuration(sessionDurationMinutes(start, end))
-  } catch {
-    duration = '--:--'
+  useEffect(() => {
+    if (!splash) return
+    const timer = window.setTimeout(() => setSplash(false), SPLASH_MS)
+    return () => window.clearTimeout(timer)
+  }, [splash])
+
+  const handleSubmit = (session: SurfSession) => {
+    setSessions((current) => [...current, session])
+    setSplash(true)
   }
 
   return (
@@ -27,27 +35,15 @@ function App() {
           {t('app.title')} <span aria-hidden="true">🏄</span>
         </h1>
         <p className="hero__tagline">{t('app.tagline')}</p>
-        <Wave />
+        <Wave splash={splash} />
       </header>
 
       <main className="page">
-        <section className="card" aria-labelledby="new-session">
-          <h2 id="new-session">{t('session.new')}</h2>
-          <div className="times">
-            <label className="field">
-              <span className="field__label">{t('session.entry')}</span>
-              <input type="time" value={start} onChange={(e) => setStart(e.target.value)} />
-            </label>
-            <label className="field">
-              <span className="field__label">{t('session.exit')}</span>
-              <input type="time" value={end} onChange={(e) => setEnd(e.target.value)} />
-            </label>
-          </div>
-          <p className="duration">
-            <span className="duration__label">{t('session.duration')}</span>
-            <output className="duration__value">{duration}</output>
-          </p>
-        </section>
+        <h2 className="page__title">{t('session.new')}</h2>
+        {sessions.length > 0 && (
+          <p className="page__count">{t('app.savedCount', { count: sessions.length })}</p>
+        )}
+        <SessionForm onSubmit={handleSubmit} />
       </main>
     </>
   )

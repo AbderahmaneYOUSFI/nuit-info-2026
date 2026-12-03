@@ -14,6 +14,7 @@ export const fr = {
   app: {
     title: 'Surf Tracker',
     tagline: 'Tes sessions, la santé de l’océan.',
+    savedCount: 'Sessions enregistrées cette fois-ci : {count}',
   },
   session: {
     new: 'Nouvelle session',
@@ -33,6 +34,40 @@ export const fr = {
       title: 'Hors connexion',
       detail: 'L’app continue de marcher, tes sessions sont gardées au chaud.',
     },
+  },
+  sessionForm: {
+    sections: {
+      where: 'Où et quand ? 📍',
+      products: 'Produits du jour 🧴',
+      attendance: 'Du monde à l’eau ? 🏄',
+      pollution: 'Pollution vue 👀',
+      symptoms: 'Et toi, ça va ? 🩺',
+    },
+    hints: {
+      products: 'Ce que tu as mis sur toi ou manipulé aujourd’hui.',
+      attendance: 'Une estimation suffit.',
+      pollution: 'Rien vu ? Ne coche rien.',
+      symptoms: 'Après la session.',
+    },
+    fields: {
+      city: 'Ville',
+      cityPlaceholder: 'Biarritz',
+      spot: 'Spot',
+      spotPlaceholder: 'La Côte des Basques',
+      date: 'Date',
+      startTime: 'Entrée dans l’eau',
+      endTime: 'Sortie de l’eau',
+      duration: 'Durée dans l’eau',
+      otherProduct: 'C’est quoi, l’autre produit ?',
+      otherProductPlaceholder: 'Huile de monoï…',
+    },
+    counter: {
+      decrement: 'Un de moins : {label}',
+      increment: 'Un de plus : {label}',
+    },
+    submit: 'Valider ma session 🤙',
+    success: 'Session enregistrée, merci pour l’océan ! 🌊',
+    invalid: 'Il manque quelques infos, regarde en rouge 👆',
   },
   labels: {
     produits: {

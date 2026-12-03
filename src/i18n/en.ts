@@ -4,6 +4,7 @@ export const en: Dictionary = {
   app: {
     title: 'Surf Tracker',
     tagline: 'Your sessions, the ocean’s health.',
+    savedCount: 'Sessions logged this time: {count}',
   },
   session: {
     new: 'New session',
@@ -23,6 +24,40 @@ export const en: Dictionary = {
       title: 'Offline',
       detail: 'The app keeps working, your sessions are kept safe.',
     },
+  },
+  sessionForm: {
+    sections: {
+      where: 'Where and when? 📍',
+      products: 'Today’s products 🧴',
+      attendance: 'Crowded out there? 🏄',
+      pollution: 'Pollution spotted 👀',
+      symptoms: 'And you, feeling OK? 🩺',
+    },
+    hints: {
+      products: 'What you put on or handled today.',
+      attendance: 'A rough guess is fine.',
+      pollution: 'Saw nothing? Leave it blank.',
+      symptoms: 'After the session.',
+    },
+    fields: {
+      city: 'Town',
+      cityPlaceholder: 'Biarritz',
+      spot: 'Spot',
+      spotPlaceholder: 'La Côte des Basques',
+      date: 'Date',
+      startTime: 'Into the water',
+      endTime: 'Out of the water',
+      duration: 'Time in the water',
+      otherProduct: 'What was the other product?',
+      otherProductPlaceholder: 'Monoi oil…',
+    },
+    counter: {
+      decrement: 'One less: {label}',
+      increment: 'One more: {label}',
+    },
+    submit: 'Log my session 🤙',
+    success: 'Session saved, the ocean thanks you! 🌊',
+    invalid: 'A few things are missing, check the red bits 👆',
   },
   labels: {
     produits: {
