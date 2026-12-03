@@ -1,22 +1,27 @@
+/*
+ * Languette collée au bord droit, à mi-hauteur : elle reste dans la marge de la page
+ * et ne masque ni la durée du formulaire ni le bouton principal en bas.
+ */
 .demo-panel {
   position: fixed;
-  right: 1rem;
-  bottom: calc(1rem + 72px);
+  top: 50%;
+  right: 0;
   z-index: 40;
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.75rem;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 0.5rem;
+  transform: translateY(-50%);
 }
 
 .demo-panel__toggle {
-  width: 56px;
+  width: 44px;
   height: 56px;
   border: 0;
-  border-radius: var(--rayon-pilule);
+  border-radius: var(--rayon-m) 0 0 var(--rayon-m);
   background: var(--soleil);
   color: var(--abysse);
-  font-size: 1.6rem;
+  font-size: 1.4rem;
   box-shadow: var(--ombre);
   cursor: pointer;
 }
@@ -24,8 +29,8 @@
 .demo-panel__sheet {
   display: grid;
   gap: 0.9rem;
-  width: min(22rem, calc(100vw - 2rem));
-  max-height: calc(100vh - 10rem);
+  width: min(22rem, calc(100vw - 44px - 1.5rem));
+  max-height: calc(100vh - 2rem);
   overflow-y: auto;
   padding: 1rem;
   border: 2px solid rgb(6 40 61 / 0.08);
@@ -33,7 +38,7 @@
   background: var(--surface);
   color: var(--abysse);
   box-shadow: var(--ombre);
-  transform-origin: bottom right;
+  transform-origin: center right;
 }
 
 .demo-panel__title {
