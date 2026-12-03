@@ -132,7 +132,6 @@ test("un utilisateur crée un item", async ({ page }) => {
 |---|---|---|
 | Playwright avancé | `references/playwright-avance.md` | configuration, auth `storageState`, page objects, fixtures, mocks réseau, tests instables, CI |
 | Vérification ponctuelle | `references/verification-navigateur.md` | vérifier soi-même une interface (captures, erreurs console) sans écrire de suite E2E |
-| Démarrage de serveurs | `scripts/with_server.py` | lancer backend + frontend, attendre les ports, exécuter un script, tout arrêter (`--help` d'abord) |
 
 ## Lancer
 
@@ -143,4 +142,3 @@ npx playwright test
 ```
 Rapporter fidèlement le résultat (passés/échoués, erreurs). Un test instable se corrige (cause), il ne se relance pas jusqu'au vert.
 
-Sources : Jeffallan/claude-skills (MIT) — skills/playwright-expert, skills/react-expert ; anthropics/skills (Apache 2.0) — skills/webapp-testing (script `scripts/with_server.py` copié)
