@@ -91,6 +91,28 @@ describe('App', () => {
     vi.useRealTimers()
   })
 
+  it('navigue entre la saisie, le spot, l’historique, les badges et Surfrider', () => {
+    renderApp()
+    fireEvent.click(screen.getByRole('button', { name: /Spot/ }))
+    expect(screen.getByText(/Données de démonstration/)).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /Historique/ }))
+    expect(screen.getByText(/Pas encore de session/)).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /Badges/ }))
+    expect(screen.getByRole('heading', { name: /Mes badges/ })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /Surfrider/ }))
+    expect(screen.getByRole('heading', { name: /Côté Surfrider/ })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /Saisie/ }))
+    expect(screen.getByRole('heading', { name: 'Nouvelle session' })).toBeInTheDocument()
+  })
+
+  it('affiche une session saisie dans l’historique', async () => {
+    renderApp()
+    fillValidSession()
+    fireEvent.click(screen.getByRole('button', { name: /Valider ma session/ }))
+    fireEvent.click(screen.getByRole('button', { name: /Historique/ }))
+    expect(await screen.findByRole('heading', { name: 'Côte des Basques' })).toBeInTheDocument()
+  })
+
   it('affiche le bandeau hors connexion quand le réseau tombe', () => {
     renderApp()
     act(() => {
