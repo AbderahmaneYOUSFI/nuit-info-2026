@@ -47,16 +47,25 @@ Deux défis partenaires s'ajoutent au sujet principal :
 
 ## 2. Ce que fait l'application
 
-| Côté | Fonctionnalité | Enjeu couvert |
-|---|---|---|
-| **Avant la session** | Fiche du spot regroupant houle, marée, vent et webcam | Motivation (un seul outil) |
-| **Pendant / après** | Saisie rapide d'une session : spot, heure d'entrée et de sortie, durée calculée | Collecte sans friction |
-| **Après la session** | Déclaration des produits utilisés et des pollutions observées (déchets, odeurs, couleur de l'eau) | Collecte |
-| **Après la session** | Signalement de symptômes dans les jours qui suivent (otite, gastro, irritation) | Collecte, lien santé / exposition |
-| **Suivi personnel** | Historique, temps cumulé dans l'eau, statistiques par spot, badges | Motivation |
-| **Surfrider** | Tableau de bord, carte des spots, export CSV des données anonymisées | Visualisation et export |
+L'application est découpée en cinq écrans, accessibles par la barre d'onglets sous l'en-tête :
 
-> Cette liste décrit la cible fonctionnelle. Cochez au fur et à mesure dans la [checklist de suivi](#suivi-davancement).
+| Écran | Ce qu'on y fait | Enjeu couvert | État |
+|---|---|---|---|
+| 🔭 **Spot** (avant la session) | Fiche du spot : houle (hauteur, période, direction), vent (offshore / onshore), prochaine marée et marées du jour, température de l'eau, verdict « fonce à l'eau ». 5 spots : Biarritz, Hossegor, Lacanau, La Torche, Wissant | Motivation (un seul outil) | ✅ avec **données de démonstration** (pas de prévisions réelles, affiché clairement) ; webcam non faite |
+| 🏄 **Saisie** (pendant / après) | Session au pouce : ville, spot, date, heures d'entrée et de sortie, durée calculée, produits utilisés, fréquentation (compteurs − / +), pollution vue, symptômes | Collecte sans friction | ✅ |
+| 📜 **Historique** | Chiffres héros animés (sessions, temps dans l'eau, spot préféré) et liste des sessions | Motivation | ✅ |
+| 🏅 **Badges** | 7 badges (première vague, 10 h dans l'eau, sentinelle, lève-tôt, surfeur d'hiver, explorateur, habitué) avec jauge de progression | Motivation | ✅ |
+| 💚 **Surfrider** | Tableau de bord : sessions par spot, pollutions les plus signalées, symptômes, temps d'exposition cumulé ; **export CSV anonymisé** (sans nom ni identifiant, protégé contre l'injection de formules) | Visualisation et export | ✅ (carte des spots non faite) |
+
+Partout : l'app marche **hors connexion** (PWA installable), est **bilingue** français / anglais, et propose le mode **« Traversée sous la Manche »** (bouton 🚆 sur le bord droit) détaillé dans [Eurotunnel/README.md](Eurotunnel/README.md).
+
+| 🔭 Spot | 📜 Historique | 🏅 Badges |
+|---|---|---|
+| ![Fiche du spot](docs/captures/spot.png) | ![Historique](docs/captures/historique.png) | ![Badges](docs/captures/badges.png) |
+| 💚 **Surfrider** | 🟣 **Tunnel, hors connexion** | 🎲 **Quiz en anglais** |
+| ![Tableau de bord Surfrider](docs/captures/surfrider.png) | ![Mode tunnel hors connexion](docs/captures/tunnel-hors-ligne.png) | ![Quiz Océan propre](docs/captures/quiz.png) |
+
+> Il n'y a pas encore de serveur : l'envoi à Surfrider est simulé (`createFakeSender`). Les sessions sont gardées dans IndexedDB et la file d'envoi se vide au retour du réseau.
 
 ---
 
@@ -98,15 +107,39 @@ Le modèle de données reprend les champs déjà suivis par Surfrider (liste non
 ```text
 nuit_info/
 ├── README.md                                   ← ce fichier
+├── AGENTS.md / CLAUDE.md                       ← consignes pour les agents de code
 ├── LaNuitDeLInfo2026-Sujet-3-Surfeurs-2020.pdf ← sujet principal (Surfrider, non versionné)
 ├── index.html                                  ← point d'entrée Vite
 ├── package.json / package-lock.json            ← dépendances et scripts npm
-├── vite.config.ts                              ← config Vite et Vitest (couverture v8 / LCOV)
+├── vite.config.ts                              ← Vite, PWA (vite-plugin-pwa) et Vitest (couverture v8 / LCOV)
+├── public/                                     ← favicon et icônes PWA (générées en local)
 ├── src/
-│   ├── main.tsx                                ← montage React
-│   ├── App.tsx (+ App.test.tsx)                ← page principale
-│   ├── domain/                                 ← logique métier pure, testée unitairement
-│   │   └── session.ts (+ session.test.ts)      ← durée d'une session de surf
+│   ├── main.tsx                                ← montage React (LanguageProvider, polices auto-hébergées)
+│   ├── App.tsx (+ App.test.tsx)                ← en-tête, onglets, écrans, couche Eurotunnel
+│   ├── domain/                                 ← logique métier pure, testée à 100 %
+│   │   ├── session.ts                          ← durée d'une session (hh:mm, passage de minuit)
+│   │   ├── surfSession.ts                      ← modèle Surfrider et validation du brouillon
+│   │   ├── sessionStats.ts                     ← résumé : nombre, temps total, spot préféré
+│   │   ├── badges.ts                           ← badges et progression
+│   │   └── exportCsv.ts                        ← export CSV anonymisé (RFC 4180)
+│   ├── features/
+│   │   ├── session/                            ← formulaire de saisie au pouce
+│   │   ├── spot/                               ← fiche du spot (spots.json de démo, houle, vent, marée)
+│   │   ├── history/                            ← historique et chiffres héros
+│   │   ├── badges/                             ← tableau des badges
+│   │   ├── surfrider/                          ← tableau de bord et téléchargement du CSV
+│   │   ├── navigation/                         ← barre d'onglets
+│   │   ├── crossing/                           ← bandeau réseau, panneau de démo 🚆, messages, useEurotunnel
+│   │   └── quiz/                               ← quiz « Océan propre » (questions.json, logique, écran)
+│   ├── offline/                                ← défi Eurotunnel
+│   │   ├── networkStatus.ts / useNetworkStatus ← état réseau (en ligne, dégradé, hors connexion)
+│   │   ├── syncQueue.ts / syncEngine.ts        ← file d'envoi pure et vidage ordonné
+│   │   ├── storage.ts / indexedDbStorage.ts    ← stockage (mémoire en test, IndexedDB dans l'app)
+│   │   ├── useSync.ts / useStoredSessions.ts   ← hooks de synchronisation et de lecture
+│   │   └── crossing/                           ← scénario de la traversée, useCrossing, remous
+│   ├── i18n/                                   ← fr.json / en.json, typage, LanguageProvider, useT
+│   ├── ui/                                     ← vague, puces, compteur, bouton, bulles, tremblement
+│   ├── styles/                                 ← tokens CSS (thème clair et tunnel), transitions motion
 │   └── test/setup.ts                           ← configuration des tests
 ├── Eurotunnel/
 │   ├── README.md                               ← défi « Mission sous la Manche »
@@ -124,7 +157,7 @@ Les PDF des sujets sont exclus du dépôt par le `.gitignore`. La logique métie
 
 ## 6. Installation et lancement
 
-**Stack :** React 19, TypeScript, Vite, Vitest (avec jsdom et Testing Library), oxlint. Ce choix permet de cumuler les deux défis : PWA hors connexion pour Eurotunnel, couverture LCOV pour Toyota.
+**Stack :** React 19, TypeScript strict, Vite, `motion` pour les animations, CSS natif avec tokens, Vitest (avec jsdom, Testing Library et fake-indexeddb), oxlint, `vite-plugin-pwa`. Ce choix permet de cumuler les deux défis : PWA hors connexion pour Eurotunnel, couverture LCOV pour Toyota. Aucune ressource n'est chargée depuis un CDN.
 
 **Prérequis :** Git, Node.js 20 ou plus récent, npm.
 
@@ -167,16 +200,21 @@ Objectifs fixés par le défi Toyota :
 ### Suivi d'avancement
 
 - [x] Dépôt public créé
-- [ ] Dépôt branché sur la CI Toyota (SonarCloud, inscription, fichier d'appel)
+- [x] Dépôt branché sur la CI Toyota (SonarCloud, inscription, fichier d'appel)
 - [x] Squelette de l'application et premier test
-- [ ] Saisie d'une session de surf
-- [ ] Produits utilisés et fréquentation du spot
-- [ ] Observations de pollution et symptômes
-- [ ] Historique et statistiques personnelles
-- [ ] Tableau de bord et export pour Surfrider
-- [ ] Mode « Traversée sous la Manche » (hors connexion et événements)
-- [ ] Activité familiale hors connexion (quiz)
-- [ ] Interface bilingue français / anglais
+- [x] Saisie d'une session de surf
+- [x] Produits utilisés et fréquentation du spot
+- [x] Observations de pollution et symptômes
+- [x] Historique et statistiques personnelles
+- [x] Badges de motivation
+- [x] Fiche du spot (données de démonstration)
+- [x] Tableau de bord et export pour Surfrider
+- [x] Mode « Traversée sous la Manche » (hors connexion et événements)
+- [x] Activité familiale hors connexion (quiz)
+- [x] Interface bilingue français / anglais
+- [ ] Prévisions réelles (houle, vent, marée) et webcam du spot
+- [ ] Carte des spots côté Surfrider
+- [ ] Vrai serveur de réception des sessions (l'envoi est simulé)
 
 ---
 

@@ -149,14 +149,16 @@ Tests automatisés (Vitest) à prévoir, ce qui compte aussi pour la couverture 
 
 ## ✅ Checklist du défi
 
-- [ ] Application installable (PWA) avec manifest et service worker
-- [ ] Toutes les pages accessibles hors connexion
-- [ ] Saisie d'une session hors connexion, stockée dans IndexedDB
-- [ ] Synchronisation automatique au retour du réseau
-- [ ] Bandeau d'état réseau (en ligne, dégradé, hors connexion) avec messages clairs
-- [ ] 🌊 Remous : tremblement de l'écran (respecte `prefers-reduced-motion`)
-- [ ] 🟣 Tunnel : thème sombre
-- [ ] 🇬🇧 / 🇫🇷 Bascule de langue anglais / français
-- [ ] 🎲 Quiz familial bilingue hors connexion
-- [ ] Panneau de démonstration pour déclencher les événements
-- [ ] Tests unitaires de la logique hors connexion et des événements
+- [x] Application installable (PWA) avec manifest et service worker
+- [x] Toutes les pages accessibles hors connexion (vérifié : rechargement avec le serveur arrêté)
+- [x] Saisie d'une session hors connexion, stockée dans IndexedDB
+- [x] Synchronisation automatique au retour du réseau (envoi simulé, pas encore de serveur)
+- [x] Bandeau d'état réseau (en ligne, dégradé, hors connexion) avec messages clairs
+- [x] 🌊 Remous : tremblement de l'écran (respecte `prefers-reduced-motion`)
+- [x] 🟣 Tunnel : thème sombre
+- [x] 🇬🇧 / 🇫🇷 Bascule de langue anglais / français
+- [x] 🎲 Quiz familial bilingue hors connexion
+- [x] Panneau de démonstration pour déclencher les événements
+- [x] Tests unitaires de la logique hors connexion et des événements
+
+**Où regarder dans le code :** scénario et effets `src/offline/crossing/`, file d'envoi `src/offline/syncQueue.ts` et `syncEngine.ts`, stockage `src/offline/indexedDbStorage.ts`, panneau et messages `src/features/crossing/`, quiz `src/features/quiz/`, PWA `vite.config.ts`.
