@@ -124,6 +124,78 @@
     "syncedOne": "🌊 Your session reached Surfrider",
     "syncedMany": "🌊 Your {count} sessions reached Surfrider"
   },
+  "spot": {
+    "title": "Spot check 🔭",
+    "picker": "Pick your spot",
+    "demo": "🧪 Demo data: not a real forecast",
+    "swell": {
+      "title": "Swell 🌊",
+      "height": "{value} m",
+      "period": "Period {value} s",
+      "direction": "Direction {direction} ({deg}°)"
+    },
+    "wind": {
+      "title": "Wind 💨",
+      "speed": "{value} km/h",
+      "direction": "Direction {direction}",
+      "kind": {
+        "offshore": "Offshore: land breeze, clean glassy waves 👌",
+        "onshore": "Onshore: sea breeze, choppy waves",
+        "sideshore": "Side-shore: cross wind, still surfable"
+      }
+    },
+    "tide": {
+      "title": "Tide 🌙",
+      "next": "Next tide",
+      "nextValue": "{type} at {time}",
+      "tomorrow": "tomorrow",
+      "today": "Today’s tides",
+      "high": "High",
+      "low": "Low",
+      "coefficient": "coef. {value}"
+    },
+    "water": {
+      "title": "Water 🌡️",
+      "temp": "{value} °C"
+    },
+    "rating": {
+      "title": "Verdict",
+      "flat": {
+        "emoji": "😴",
+        "label": "Flat: a good day to pick up litter on the beach"
+      },
+      "petit": {
+        "emoji": "🙂",
+        "label": "Small but surfable: grab the longboard"
+      },
+      "bon": {
+        "emoji": "🤙",
+        "label": "Good: get in the water!"
+      },
+      "gros": {
+        "emoji": "🔥",
+        "label": "Big: experienced surfers only"
+      }
+    },
+    "cardinals": {
+      "N": "N",
+      "NNE": "NNE",
+      "NE": "NE",
+      "ENE": "ENE",
+      "E": "E",
+      "ESE": "ESE",
+      "SE": "SE",
+      "SSE": "SSE",
+      "S": "S",
+      "SSW": "SSW",
+      "SW": "SW",
+      "WSW": "WSW",
+      "W": "W",
+      "WNW": "WNW",
+      "NW": "NW",
+      "NNW": "NNW"
+    }
+  },
   "labels": {
     "produits": {
       "creme-solaire": "Sunscreen",

@@ -1,0 +1,196 @@
+.spot {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.spot__title {
+  margin: 0;
+  font-family: var(--font-titre);
+  font-weight: 600;
+  font-size: clamp(1.6rem, 6vw, 2.4rem);
+  line-height: 1.05;
+  color: var(--abysse);
+}
+
+/* Bandeau démo : bien visible, texte --abysse sur --soleil (contraste suffisant). */
+.spot__demo {
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--rayon-s);
+  background: var(--soleil);
+  color: var(--abysse);
+  font-weight: 700;
+}
+
+[data-theme='dark'] .spot__demo {
+  color: var(--ecume);
+}
+
+.spot__picker {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.2rem 0.1rem 0.5rem;
+  scrollbar-width: none;
+}
+
+.spot__picker .chip {
+  flex-shrink: 0;
+}
+
+.spot-card {
+  display: grid;
+  gap: 1rem;
+  padding: 1.1rem;
+  border: 2px solid var(--bordure);
+  border-radius: var(--rayon-m);
+  background: var(--surface);
+  box-shadow: var(--ombre);
+  color: var(--abysse);
+}
+
+.spot-card p,
+.spot-card h3,
+.spot-card h4 {
+  margin: 0;
+}
+
+.spot-card__name {
+  font-family: var(--font-titre);
+  font-weight: 600;
+  font-size: 1.6rem;
+  line-height: 1.05;
+}
+
+.spot-card__place,
+.spot-card__label {
+  display: block;
+  color: var(--houle);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.spot-card__rating {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--rayon-s);
+  border: 2px solid var(--lagon);
+}
+
+.spot-card__rating--bon {
+  border-color: var(--algue);
+}
+
+.spot-card__rating--gros {
+  border-color: var(--corail);
+}
+
+.spot-card__rating--flat {
+  border-color: var(--bordure);
+}
+
+.spot-card__rating-emoji {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.spot-card__rating-text {
+  display: block;
+}
+
+.spot-card__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.spot-card__block {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  padding: 0.8rem;
+  border-radius: var(--rayon-s);
+  background: var(--ecume);
+}
+
+.spot-card__block--swell,
+.spot-card__block--tide {
+  grid-column: 1 / -1;
+}
+
+.spot-card__hero {
+  font-family: var(--font-titre);
+  font-weight: 600;
+  font-size: clamp(2.8rem, 14vw, 4rem);
+  line-height: 1;
+  color: var(--lagon-fonce);
+}
+
+.spot-card__value {
+  font-family: var(--font-titre);
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+
+.spot-card__direction {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.spot-card__arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--lagon);
+  color: var(--abysse);
+  font-weight: 700;
+}
+
+.spot-card__wind {
+  font-weight: 700;
+}
+
+.spot-card__wind--offshore {
+  color: var(--lagon-fonce);
+}
+
+.spot-card__next-tide .spot-card__value {
+  color: var(--lagon-fonce);
+}
+
+.spot-card__tides {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.spot-card__tide {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr auto;
+  gap: 0.5rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: var(--rayon-s);
+}
+
+.spot-card__tide[aria-current='time'] {
+  background: var(--surface);
+  outline: 2px solid var(--lagon);
+  font-weight: 700;
+}
+
+.spot-card__tide-time {
+  font-family: var(--font-titre);
+  font-weight: 600;
+}
+
+.spot-card__tide-coef {
+  color: var(--houle);
+}

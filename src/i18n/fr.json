@@ -124,6 +124,78 @@
     "syncedOne": "🌊 Ta session est arrivée chez Surfrider",
     "syncedMany": "🌊 Tes {count} sessions sont arrivées chez Surfrider"
   },
+  "spot": {
+    "title": "Check du spot 🔭",
+    "picker": "Choisis ton spot",
+    "demo": "🧪 Données de démonstration : pas de prévisions réelles",
+    "swell": {
+      "title": "Houle 🌊",
+      "height": "{value} m",
+      "period": "Période {value} s",
+      "direction": "Direction {direction} ({deg}°)"
+    },
+    "wind": {
+      "title": "Vent 💨",
+      "speed": "{value} km/h",
+      "direction": "Direction {direction}",
+      "kind": {
+        "offshore": "Offshore : vent de terre, les vagues sont bien lisses 👌",
+        "onshore": "Onshore : vent du large, ça hache les vagues",
+        "sideshore": "Side-shore : vent de côté, ça reste jouable"
+      }
+    },
+    "tide": {
+      "title": "Marée 🌙",
+      "next": "Prochaine marée",
+      "nextValue": "{type} à {time}",
+      "tomorrow": "demain",
+      "today": "Marées du jour",
+      "high": "Haute",
+      "low": "Basse",
+      "coefficient": "coef. {value}"
+    },
+    "water": {
+      "title": "Eau 🌡️",
+      "temp": "{value} °C"
+    },
+    "rating": {
+      "title": "Verdict",
+      "flat": {
+        "emoji": "😴",
+        "label": "Flat : profites-en pour ramasser des déchets sur la plage"
+      },
+      "petit": {
+        "emoji": "🙂",
+        "label": "Petit mais surfable : sors le longboard"
+      },
+      "bon": {
+        "emoji": "🤙",
+        "label": "Bon : fonce à l’eau !"
+      },
+      "gros": {
+        "emoji": "🔥",
+        "label": "Gros : réservé aux surfeurs confirmés"
+      }
+    },
+    "cardinals": {
+      "N": "N",
+      "NNE": "NNE",
+      "NE": "NE",
+      "ENE": "ENE",
+      "E": "E",
+      "ESE": "ESE",
+      "SE": "SE",
+      "SSE": "SSE",
+      "S": "S",
+      "SSW": "SSO",
+      "SW": "SO",
+      "WSW": "OSO",
+      "W": "O",
+      "WNW": "ONO",
+      "NW": "NO",
+      "NNW": "NNO"
+    }
+  },
   "labels": {
     "produits": {
       "creme-solaire": "Crème solaire",
