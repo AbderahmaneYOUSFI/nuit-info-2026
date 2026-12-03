@@ -71,7 +71,8 @@ export function useNetworkStatus({
     let active = true
 
     const runPing = () => {
-      ping()
+      // `void` : le résultat est traité dans la chaîne, rien à attendre ici.
+      void ping()
         .catch((): PingResult => ({ ok: false, durationMs: 0 }))
         .then((result) => {
           if (active) setLastPing(result)
