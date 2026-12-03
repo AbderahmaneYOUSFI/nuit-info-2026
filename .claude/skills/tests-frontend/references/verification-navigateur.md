@@ -8,26 +8,13 @@
 Fichier HTML statique ?
   oui -> lire le HTML pour trouver les sélecteurs, puis script avec file:///chemin/absolu.html
   non -> le serveur tourne déjà ?
-           non -> scripts/with_server.py démarre le(s) serveur(s), lance le script, puis les arrête
+           non -> démarrer le serveur (voir ci-dessous), lancer le script, puis l'arrêter
            oui -> reconnaissance puis action (ci-dessous)
 ```
 
-## Démarrer les serveurs avec `scripts/with_server.py`
+## Démarrer le serveur
 
-Lancer d'abord `python scripts/with_server.py --help`. Le script attend que chaque port réponde, exécute la commande, puis arrête les serveurs.
-
-```bash
-# un serveur
-python scripts/with_server.py --server "npm run dev" --port 5173 -- python verif.py
-
-# backend + frontend
-python scripts/with_server.py \
-  --server "cd backend && python run.py" --port 8001 \
-  --server "cd frontend && npm run dev" --port 5173 \
-  --timeout 60 -- python verif.py
-```
-
-Limite sous Windows : le serveur est lancé via un shell ; à l'arrêt, le processus enfant (Node, Uvicorn) peut survivre. Vérifier le port ensuite (`netstat -ano | findstr :5173`) et arrêter le processus restant si besoin. Si le serveur tourne déjà, ne pas utiliser ce script.
+Dans ce projet : lancer `npm run dev` (port 5173) ou `npm run build && npm run preview` (port 4173, nécessaire pour le service worker) en arrière-plan, attendre que le port réponde, puis lancer le script de vérification. Arrêter le serveur à la fin (`netstat -ano | findstr :5173` sous Windows pour retrouver un processus resté actif).
 
 ## Reconnaissance puis action
 
