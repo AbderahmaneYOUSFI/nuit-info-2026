@@ -34,6 +34,10 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    // three.js (océan 3D de l'en-tête) vit dans son propre chunk chargé à la demande : ~530 kB minifié, 133 kB gzip.
+    chunkSizeWarningLimit: 600,
+  },
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],

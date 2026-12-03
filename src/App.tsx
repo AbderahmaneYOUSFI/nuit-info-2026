@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import type { SurfSession } from './domain/surfSession'
 import { BadgeBoard } from './features/badges/BadgeBoard'
 import { CrossingLayer } from './features/crossing/CrossingLayer'
@@ -15,6 +15,9 @@ import { SessionForm } from './features/session/SessionForm'
 import { useT } from './i18n/useT'
 import { Wave } from './ui/Wave'
 import './App.css'
+
+// Océan 3D chargé à part : three.js ne ralentit pas l'ouverture de l'app (précaché pour le hors connexion).
+const Ocean3D = lazy(() => import('./ui/ocean3d/Ocean3D'))
 
 const SPLASH_MS = 900
 
@@ -34,6 +37,8 @@ function App() {
     return () => window.clearTimeout(timer)
   }, [splash])
 
+  const amplitude = eurotunnel.crossing.remous ? 2 : 1
+
   const handleSubmit = (session: SurfSession) => {
     setSessions((current) => [...current, session])
     recordSession(session)
@@ -44,11 +49,12 @@ function App() {
     <>
       <NetworkBanner status={networkStatus} />
       <header className="hero">
-        <h1>
-          {t('app.title')} <span aria-hidden="true">🏄</span>
-        </h1>
+        <Suspense fallback={null}>
+          <Ocean3D splash={splash} amplitude={amplitude} />
+        </Suspense>
+        <h1 className="hero__title">{t('app.title')}</h1>
         <p className="hero__tagline">{t('app.tagline')}</p>
-        <Wave splash={splash} amplitude={eurotunnel.crossing.remous ? 2 : 1} />
+        <Wave splash={splash} amplitude={amplitude} />
       </header>
 
       <TabBar current={screen} onChange={setScreen} />

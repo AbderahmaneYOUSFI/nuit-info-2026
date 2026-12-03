@@ -1,14 +1,26 @@
 .hero {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(16rem, 46vw, 24rem);
   padding: 2.5rem 1.25rem clamp(4.5rem, 12vw, 7rem);
   background: linear-gradient(160deg, var(--hero-haut) 0%, var(--hero-bas) 100%);
   color: #ffffff;
   text-align: center;
 }
 
-.hero h1 {
+.hero__title,
+.hero__tagline {
+  position: relative;
+  z-index: 1;
+  text-shadow:
+    0 2px 14px rgb(6 40 61 / 0.35),
+    0 0 18px var(--hero-lueur);
+}
+
+.hero__title {
   font-size: clamp(2.25rem, 9vw, 3.75rem);
-  text-shadow: 0 0 18px var(--hero-lueur);
+  letter-spacing: -0.01em;
 }
 
 .hero__tagline {
