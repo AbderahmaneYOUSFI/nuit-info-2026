@@ -248,6 +248,14 @@
       "NNW": "NNO"
     }
   },
+  "nav": {
+    "label": "Navigation principale",
+    "session": "🏄 Saisie",
+    "spot": "🔭 Spot",
+    "history": "📜 Historique",
+    "badges": "🏅 Badges",
+    "surfrider": "💚 Surfrider"
+  },
   "labels": {
     "produits": {
       "creme-solaire": "Crème solaire",

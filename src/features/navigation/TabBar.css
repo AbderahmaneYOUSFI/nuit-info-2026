@@ -1,0 +1,56 @@
+.tab-bar {
+  max-width: 36rem;
+  margin: 1rem auto 0;
+  padding: 0 1rem;
+}
+
+.tab-bar__list {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.25rem 0 0.5rem;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tab-bar__tab {
+  position: relative;
+  min-height: 44px;
+  padding: 0.5rem 0.95rem;
+  border: 2px solid rgb(6 40 61 / 0.1);
+  border-radius: var(--rayon-pilule);
+  background: var(--surface);
+  color: var(--abysse);
+  font-family: var(--font-titre);
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tab-bar__tab[aria-current='page'] {
+  border-color: transparent;
+  color: var(--surface);
+}
+
+[data-theme='dark'] .tab-bar__tab[aria-current='page'] {
+  color: var(--ecume);
+}
+
+/* Pastille qui glisse d'un onglet à l'autre (layoutId de motion). */
+.tab-bar__active {
+  position: absolute;
+  inset: -2px;
+  border-radius: var(--rayon-pilule);
+  background: var(--lagon-fonce);
+}
+
+.tab-bar__text {
+  position: relative;
+}
+
+.tab-bar__tab:focus-visible {
+  outline: 3px solid var(--soleil);
+  outline-offset: 2px;
+}
