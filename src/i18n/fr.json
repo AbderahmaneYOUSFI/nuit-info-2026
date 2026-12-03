@@ -85,6 +85,45 @@
     "replay": "Rejouer 🔁",
     "close": "Fermer le quiz"
   },
+  "crossing": {
+    "panel": {
+      "open": "Ouvrir le panneau de démo de la traversée",
+      "close": "Fermer le panneau de démo",
+      "title": "Traversée sous la Manche 🚆",
+      "start": "Coquelles ➜ Folkestone",
+      "startReverse": "Folkestone ➜ Coquelles",
+      "stop": "Arrêter la traversée",
+      "progress": "{minute} min sur 35",
+      "idle": "Shuttle à quai",
+      "events": "Déclencher un événement",
+      "network": "Forcer le réseau",
+      "networkAuto": "Réel"
+    },
+    "events": {
+      "departure": "🚆 Départ de {terminal}, bon voyage !",
+      "tunnelEnter": "🟣 Entrée dans le tunnel : mode nuit activé",
+      "remous": "🌊 Remous sous la Manche, accroche-toi !",
+      "ukBorder": "🇬🇧 Contrôle britannique : bienvenue au Royaume-Uni !",
+      "franceReturn": "🇫🇷 Bienvenue en France !",
+      "familyBreak": "🎲 Pause en famille : place au quiz !",
+      "tunnelExit": "☀️ Sortie du tunnel, retour à la lumière",
+      "arrival": "🎉 Arrivée à {terminal}"
+    },
+    "buttons": {
+      "tunnelEnter": "🟣 Tunnel",
+      "remous": "🌊 Remous",
+      "ukBorder": "🇬🇧 Contrôle UK",
+      "franceReturn": "🇫🇷 Retour en France",
+      "familyBreak": "🎲 Pause en famille",
+      "tunnelExit": "☀️ Sortie du tunnel"
+    }
+  },
+  "sync": {
+    "pendingOne": "⏳ 1 session en attente d’envoi",
+    "pendingMany": "⏳ {count} sessions en attente d’envoi",
+    "syncedOne": "🌊 Ta session est arrivée chez Surfrider",
+    "syncedMany": "🌊 Tes {count} sessions sont arrivées chez Surfrider"
+  },
   "labels": {
     "produits": {
       "creme-solaire": "Crème solaire",

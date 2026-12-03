@@ -85,6 +85,45 @@
     "replay": "Play again 🔁",
     "close": "Close the quiz"
   },
+  "crossing": {
+    "panel": {
+      "open": "Open the crossing demo panel",
+      "close": "Close the demo panel",
+      "title": "Channel crossing 🚆",
+      "start": "Coquelles ➜ Folkestone",
+      "startReverse": "Folkestone ➜ Coquelles",
+      "stop": "Stop the crossing",
+      "progress": "{minute} min of 35",
+      "idle": "Shuttle at the platform",
+      "events": "Trigger an event",
+      "network": "Force the network",
+      "networkAuto": "Real"
+    },
+    "events": {
+      "departure": "🚆 Leaving {terminal}, have a nice trip!",
+      "tunnelEnter": "🟣 Entering the tunnel: night mode on",
+      "remous": "🌊 Rough water under the Channel, hold on!",
+      "ukBorder": "🇬🇧 Welcome to the United Kingdom!",
+      "franceReturn": "🇫🇷 Welcome back to France!",
+      "familyBreak": "🎲 Family break: quiz time!",
+      "tunnelExit": "☀️ Out of the tunnel, back to daylight",
+      "arrival": "🎉 Arrived in {terminal}"
+    },
+    "buttons": {
+      "tunnelEnter": "🟣 Tunnel",
+      "remous": "🌊 Rough water",
+      "ukBorder": "🇬🇧 UK border",
+      "franceReturn": "🇫🇷 Back to France",
+      "familyBreak": "🎲 Family break",
+      "tunnelExit": "☀️ Tunnel exit"
+    }
+  },
+  "sync": {
+    "pendingOne": "⏳ 1 session waiting to be sent",
+    "pendingMany": "⏳ {count} sessions waiting to be sent",
+    "syncedOne": "🌊 Your session reached Surfrider",
+    "syncedMany": "🌊 Your {count} sessions reached Surfrider"
+  },
   "labels": {
     "produits": {
       "creme-solaire": "Sunscreen",
