@@ -48,7 +48,7 @@ describe('BadgeBoard', () => {
     expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(7)
     expect(screen.getByText('0 badge sur 7')).toBeInTheDocument()
     expect(screen.getAllByRole('progressbar')).toHaveLength(7)
-    expect(screen.queryByText('Débloqué ✨')).not.toBeInTheDocument()
+    expect(screen.queryByText('Débloqué')).not.toBeInTheDocument()
   })
 
   it('montre en couleur les badges gagnés', () => {
@@ -57,7 +57,7 @@ describe('BadgeBoard', () => {
     for (const name of ['Première vague', 'Lève-tôt', 'Surfeur d’hiver']) {
       const card = badgeCard(name)
       expect(card).toHaveAttribute('data-earned', 'true')
-      expect(card).toHaveTextContent('Débloqué ✨')
+      expect(card).toHaveTextContent('Débloqué')
       expect(card.querySelector('progress')).toBeNull()
     }
     expect(badgeCard('Lève-tôt')).toHaveTextContent('Entre dans l’eau avant 7 h.')
@@ -88,9 +88,11 @@ describe('BadgeBoard', () => {
     expect(screen.getByText('1 badge sur 7')).toBeInTheDocument()
   })
 
-  it('cache les emojis aux lecteurs d’écran', () => {
-    renderBoard([])
-    expect(screen.getByText('🏄')).toHaveAttribute('aria-hidden', 'true')
+  it('cache les icônes aux lecteurs d’écran', () => {
+    const { container } = renderBoard([])
+    const icons = container.querySelectorAll('.badge-board__medal svg')
+    expect(icons).toHaveLength(7)
+    for (const icon of icons) expect(icon).toHaveAttribute('aria-hidden', 'true')
   })
 
   it('débloque un badge quand une session arrive', () => {
@@ -108,7 +110,7 @@ describe('BadgeBoard', () => {
     renderBoard(SESSIONS, 'en')
     expect(screen.getByRole('heading', { level: 2, name: /My badges/ })).toBeInTheDocument()
     expect(screen.getByText('3 of 7 badges')).toBeInTheDocument()
-    expect(badgeCard('Early bird')).toHaveTextContent('Unlocked ✨')
+    expect(badgeCard('Early bird')).toHaveTextContent('Unlocked')
     expect(badgeCard('Sea fish')).toHaveTextContent('4h / 10h')
     expect(screen.getByRole('progressbar', { name: 'Progress: 3 of 5' })).toBeInTheDocument()
   })

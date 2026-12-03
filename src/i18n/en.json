@@ -13,23 +13,21 @@
   "network": {
     "online": "Online",
     "degraded": {
-      "icon": "🐢",
       "title": "Weak connection",
       "detail": "Your data stays safe on your phone."
     },
     "offline": {
-      "icon": "📴",
       "title": "Offline",
       "detail": "The app keeps working, your sessions are kept safe."
     }
   },
   "sessionForm": {
     "sections": {
-      "where": "Where and when? 📍",
-      "products": "Today’s products 🧴",
-      "attendance": "Crowded out there? 🏄",
-      "pollution": "Pollution spotted 👀",
-      "symptoms": "And you, feeling OK? 🩺"
+      "where": "Where and when?",
+      "products": "Today’s products",
+      "attendance": "Crowded out there?",
+      "pollution": "Pollution spotted",
+      "symptoms": "And you, feeling OK?"
     },
     "hints": {
       "products": "What you put on or handled today.",
@@ -53,45 +51,45 @@
       "decrement": "One less: {label}",
       "increment": "One more: {label}"
     },
-    "submit": "Log my session 🤙",
-    "success": "Session saved, the ocean thanks you! 🌊",
-    "invalid": "A few things are missing, check the red bits 👆"
+    "submit": "Log my session",
+    "success": "Session saved, the ocean thanks you!",
+    "invalid": "A few things are missing, check the red bits"
   },
   "quiz": {
-    "title": "Clean Ocean Quiz 🐠",
+    "title": "Clean Ocean Quiz",
     "intro": "Family break? Test what you know about the ocean, even without a signal!",
     "modeLegend": "Game mode",
     "modes": {
       "classic": "Classic",
-      "bilingual": "Bilingual challenge 🇬🇧🇫🇷"
+      "bilingual": "Bilingual challenge"
     },
     "bilingualHint": "The question in English, the answers in French!",
-    "start": "Let’s go! 🏄",
+    "start": "Let’s go!",
     "progress": "Question {current} of {total}",
     "score": "Score: {score}",
-    "streak": "Streak: {streak} 🔥",
-    "correct": "Well done! 🎉",
+    "streak": "Streak: {streak}",
+    "correct": "Well done!",
     "wrong": "Missed! The right answer: {answer}",
-    "next": "Next question ➜",
-    "finish": "See my score 🏆",
+    "next": "Next question",
+    "finish": "See my score",
     "result": "{score} out of {total} right",
-    "bestStreak": "Best streak: {streak} 🔥",
+    "bestStreak": "Best streak: {streak}",
     "encouragement": {
-      "perfect": "Flawless! You are a true ocean guardian 🌊",
-      "great": "Great job, the ocean can count on you! 🐬",
-      "good": "Not bad! One more round to become an expert 🐢",
-      "tryAgain": "Every round teaches you something for the ocean. Play again? 🐙"
+      "perfect": "Flawless! You are a true ocean guardian",
+      "great": "Great job, the ocean can count on you!",
+      "good": "Not bad! One more round to become an expert",
+      "tryAgain": "Every round teaches you something for the ocean. Play again?"
     },
-    "replay": "Play again 🔁",
+    "replay": "Play again",
     "close": "Close the quiz"
   },
   "crossing": {
     "panel": {
       "open": "Open the crossing demo panel",
       "close": "Close the demo panel",
-      "title": "Channel crossing 🚆",
-      "start": "Coquelles ➜ Folkestone",
-      "startReverse": "Folkestone ➜ Coquelles",
+      "title": "Channel crossing",
+      "start": "Coquelles → Folkestone",
+      "startReverse": "Folkestone → Coquelles",
       "stop": "Stop the crossing",
       "progress": "{minute} min of 35",
       "idle": "Shuttle at the platform",
@@ -100,32 +98,32 @@
       "networkAuto": "Real"
     },
     "events": {
-      "departure": "🚆 Leaving {terminal}, have a nice trip!",
-      "tunnelEnter": "🟣 Entering the tunnel: night mode on",
-      "remous": "🌊 Rough water under the Channel, hold on!",
-      "ukBorder": "🇬🇧 Welcome to the United Kingdom!",
-      "franceReturn": "🇫🇷 Welcome back to France!",
-      "familyBreak": "🎲 Family break: quiz time!",
-      "tunnelExit": "☀️ Out of the tunnel, back to daylight",
-      "arrival": "🎉 Arrived in {terminal}"
+      "departure": "Leaving {terminal}, have a nice trip!",
+      "tunnelEnter": "Entering the tunnel: night mode on",
+      "remous": "Rough water under the Channel, hold on!",
+      "ukBorder": "Welcome to the United Kingdom!",
+      "franceReturn": "Welcome back to France!",
+      "familyBreak": "Family break: quiz time!",
+      "tunnelExit": "Out of the tunnel, back to daylight",
+      "arrival": "Arrived in {terminal}"
     },
     "buttons": {
-      "tunnelEnter": "🟣 Tunnel",
-      "remous": "🌊 Rough water",
-      "ukBorder": "🇬🇧 UK border",
-      "franceReturn": "🇫🇷 Back to France",
-      "familyBreak": "🎲 Family break",
-      "tunnelExit": "☀️ Tunnel exit"
+      "tunnelEnter": "Tunnel",
+      "remous": "Rough water",
+      "ukBorder": "UK border",
+      "franceReturn": "Back to France",
+      "familyBreak": "Family break",
+      "tunnelExit": "Tunnel exit"
     }
   },
   "sync": {
     "pendingOne": "⏳ 1 session waiting to be sent",
     "pendingMany": "⏳ {count} sessions waiting to be sent",
-    "syncedOne": "🌊 Your session reached Surfrider",
-    "syncedMany": "🌊 Your {count} sessions reached Surfrider"
+    "syncedOne": "Your session reached Surfrider",
+    "syncedMany": "Your {count} sessions reached Surfrider"
   },
   "history": {
-    "title": "My sessions 🏄",
+    "title": "My sessions",
     "empty": "No session yet. Go get wet!",
     "statsLabel": "Your numbers",
     "sessions": "sessions",
@@ -138,10 +136,10 @@
     "symptoms": "Symptoms"
   },
   "badges": {
-    "title": "My badges 🏅",
+    "title": "My badges",
     "countOne": "{count} of {total} badges",
     "countMany": "{count} of {total} badges",
-    "earned": "Unlocked ✨",
+    "earned": "Unlocked",
     "progress": "{current} / {target}",
     "progressLabel": "Progress: {current} of {target}",
     "hoursValue": "{h}h",
@@ -177,27 +175,27 @@
     }
   },
   "spot": {
-    "title": "Spot check 🔭",
+    "title": "Spot check",
     "picker": "Pick your spot",
-    "demo": "🧪 Demo data: not a real forecast",
+    "demo": "Demo data: not a real forecast",
     "swell": {
-      "title": "Swell 🌊",
+      "title": "Swell",
       "height": "{value} m",
       "period": "Period {value} s",
       "direction": "Direction {direction} ({deg}°)"
     },
     "wind": {
-      "title": "Wind 💨",
+      "title": "Wind",
       "speed": "{value} km/h",
       "direction": "Direction {direction}",
       "kind": {
-        "offshore": "Offshore: land breeze, clean glassy waves 👌",
+        "offshore": "Offshore: land breeze, clean glassy waves",
         "onshore": "Onshore: sea breeze, choppy waves",
         "sideshore": "Side-shore: cross wind, still surfable"
       }
     },
     "tide": {
-      "title": "Tide 🌙",
+      "title": "Tide",
       "next": "Next tide",
       "nextValue": "{type} at {time}",
       "tomorrow": "tomorrow",
@@ -207,25 +205,21 @@
       "coefficient": "coef. {value}"
     },
     "water": {
-      "title": "Water 🌡️",
+      "title": "Water",
       "temp": "{value} °C"
     },
     "rating": {
       "title": "Verdict",
       "flat": {
-        "emoji": "😴",
         "label": "Flat: a good day to pick up litter on the beach"
       },
       "petit": {
-        "emoji": "🙂",
         "label": "Small but surfable: grab the longboard"
       },
       "bon": {
-        "emoji": "🤙",
         "label": "Good: get in the water!"
       },
       "gros": {
-        "emoji": "🔥",
         "label": "Big: experienced surfers only"
       }
     },
@@ -259,24 +253,24 @@
     "average": "{minutes} min on average",
     "symptomRate": "Sessions with symptoms",
     "symptomRateValue": "{rate}%",
-    "bySpot": "Sessions per spot 📍",
+    "bySpot": "Sessions per spot",
     "spotLabel": "{spot}, {city}",
-    "pollution": "Most reported pollution 👀",
-    "noPollution": "No pollution reported, the water looks clean 🤙",
-    "symptoms": "Reported symptoms 🩺",
-    "noSymptom": "No symptoms reported 💪",
-    "export": "Export anonymised CSV 📤",
+    "pollution": "Most reported pollution",
+    "noPollution": "No pollution reported, the water looks clean",
+    "symptoms": "Reported symptoms",
+    "noSymptom": "No symptoms reported",
+    "export": "Export anonymised CSV",
     "exportNote": "No personal data: no name, no identifier.",
-    "exported": "File {fileName} ready ✅",
+    "exported": "File {fileName} ready",
     "exportFailed": "The export didn’t work, try again."
   },
   "nav": {
     "label": "Main navigation",
-    "session": "🏄 Log",
-    "spot": "🔭 Spot",
-    "history": "📜 History",
-    "badges": "🏅 Badges",
-    "surfrider": "💚 Surfrider"
+    "session": "Log",
+    "spot": "Spot",
+    "history": "History",
+    "badges": "Badges",
+    "surfrider": "Surfrider"
   },
   "labels": {
     "produits": {

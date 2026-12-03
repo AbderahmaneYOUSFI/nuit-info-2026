@@ -9,7 +9,6 @@ const QUESTIONS: QuizQuestion[] = [
   {
     id: 'tortue',
     theme: 'animaux',
-    emoji: '🐢',
     question: { fr: 'Que mange la tortue ?', en: 'What does the turtle eat?' },
     answers: [
       { fr: 'Des méduses', en: 'Jellyfish' },
@@ -21,7 +20,6 @@ const QUESTIONS: QuizQuestion[] = [
   {
     id: 'gourde',
     theme: 'plage',
-    emoji: '🥤',
     question: { fr: 'Pour boire, on prend ?', en: 'To drink, you bring?' },
     answers: [
       { fr: 'Des pailles', en: 'Straws' },

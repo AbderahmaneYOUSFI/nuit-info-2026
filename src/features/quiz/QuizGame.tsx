@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useT } from '../../i18n/useT'
 import { doux, rebond } from '../../styles/motion'
 import { Bubbles } from '../../ui/Bubbles'
+import { Icon } from '../../ui/Icon'
 import { PrimaryButton } from '../../ui/PrimaryButton'
 import { Shake } from '../../ui/Shake'
 import { QUESTIONS } from './questions'
@@ -82,7 +83,7 @@ export function QuizGame({
         </h2>
         {onClose && (
           <button type="button" className="quiz__close" onClick={onClose} aria-label={t('quiz.close')}>
-            <span aria-hidden="true">✕</span>
+            <Icon name="close" />
           </button>
         )}
       </header>
@@ -124,8 +125,8 @@ export function QuizGame({
                 {state.streak > 1 && <span>{t('quiz.streak', { streak: state.streak })}</span>}
               </p>
               <p className="quiz__question" lang={languages.question}>
-                <span className="quiz__emoji" aria-hidden="true">
-                  {question.emoji}
+                <span className="quiz__theme">
+                  <Icon name={`quiz-${question.theme}`} size={32} />
                 </span>
                 {question.question[languages.question]}
               </p>

@@ -1,22 +1,23 @@
 import { motion } from 'motion/react'
 import { ressort } from '../styles/motion'
+import { Icon } from './Icon'
+import type { IconName } from './icons'
 import './Chip.css'
 
 export interface ChipOption {
-  id: string
-  emoji: string
+  id: IconName
   label: string
 }
 
 interface ChipProps {
-  emoji: string
+  icon: IconName
   label: string
   pressed: boolean
   onToggle: () => void
 }
 
-/** Puce à bascule : un emoji, un libellé, et un état choisi ou non. */
-export function Chip({ emoji, label, pressed, onToggle }: ChipProps) {
+/** Puce à bascule : une icône, un libellé, et un état choisi ou non. */
+export function Chip({ icon, label, pressed, onToggle }: ChipProps) {
   return (
     <motion.button
       type="button"
@@ -27,9 +28,7 @@ export function Chip({ emoji, label, pressed, onToggle }: ChipProps) {
       whileTap={{ scale: 0.94 }}
       transition={ressort}
     >
-      <span className="chip__emoji" aria-hidden="true">
-        {emoji}
-      </span>
+      <Icon name={icon} className="chip__icon" />
       <span className="chip__label">{label}</span>
     </motion.button>
   )
@@ -55,7 +54,7 @@ export function ChipGroup({ legend, options, selected, onChange }: ChipGroupProp
         {options.map((option) => (
           <Chip
             key={option.id}
-            emoji={option.emoji}
+            icon={option.id}
             label={option.label}
             pressed={selected.includes(option.id)}
             onToggle={() => toggle(option.id)}

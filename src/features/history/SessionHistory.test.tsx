@@ -90,7 +90,7 @@ describe('SessionHistory', () => {
     const pollution = screen.getByRole('list', { name: 'Pollution signalée' })
     expect(within(pollution).getByText(/Déchets/)).toBeInTheDocument()
     expect(within(pollution).getByText(/Mousse/)).toBeInTheDocument()
-    expect(within(pollution).getByText('🗑️')).toHaveAttribute('aria-hidden', 'true')
+    expect(pollution.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
     const symptoms = screen.getByRole('list', { name: 'Symptômes' })
     expect(within(symptoms).getByText(/Otite/)).toBeInTheDocument()
     expect(screen.getAllByRole('list', { name: 'Pollution signalée' })).toHaveLength(1)

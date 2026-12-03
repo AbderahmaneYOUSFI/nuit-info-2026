@@ -14,6 +14,9 @@
 
 /* Bandeau démo : bien visible, texte --abysse sur --soleil (contraste suffisant). */
 .spot__demo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   margin: 0;
   padding: 0.6rem 0.9rem;
   border-radius: var(--rayon-s);
@@ -91,9 +94,21 @@
   border-color: var(--bordure);
 }
 
-.spot-card__rating-emoji {
-  font-size: 2rem;
-  line-height: 1;
+.spot-card__rating-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--surface);
+  color: var(--lagon-fonce);
+}
+
+.spot-card__label--icon {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
 }
 
 .spot-card__rating-text {

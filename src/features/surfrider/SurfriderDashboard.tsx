@@ -1,11 +1,13 @@
 import { motion } from 'motion/react'
 import { useId, useMemo, useState } from 'react'
-import { POLLUTION_SIGNS, SYMPTOMS, type SurfSession } from '../../domain/surfSession'
+import type { SurfSession } from '../../domain/surfSession'
 import { useT } from '../../i18n/useT'
 import { ressort } from '../../styles/motion'
 import { PrimaryButton } from '../../ui/PrimaryButton'
 import { browserDownloadDeps, downloadCsv } from './csvDownload'
 import { barPercent, computeDashboardStats, splitMinutes } from './dashboardStats'
+import { Icon } from '../../ui/Icon'
+import type { IconName } from '../../ui/icons'
 import './SurfriderDashboard.css'
 
 interface SurfriderDashboardProps {
@@ -16,14 +18,10 @@ interface BarRow {
   readonly key: string
   readonly label: string
   readonly count: number
-  readonly emoji?: string
+  readonly icon?: IconName
   /** `ok` : barre verte (ex. « en pleine forme »). */
   readonly tone?: 'ok'
 }
-
-const EMOJI_BY_ID: Readonly<Record<string, string>> = Object.fromEntries(
-  [...POLLUTION_SIGNS, ...SYMPTOMS].map(({ id, emoji }) => [id, emoji]),
-)
 
 /** Décalage entre deux barres à l'apparition (40 ms). */
 const STAGGER_SECONDS = 0.04
@@ -44,21 +42,21 @@ export function SurfriderDashboard({ sessions }: SurfriderDashboardProps) {
   const pollutionRows: BarRow[] = stats.pollution.map(({ id, count }) => ({
     key: id,
     label: t(`labels.pollution.${id}`),
-    emoji: EMOJI_BY_ID[id],
+    icon: id,
     count,
   }))
 
   const symptomRows: BarRow[] = stats.symptoms.reported.map(({ id, count }) => ({
     key: id,
     label: t(`labels.symptomes.${id}`),
-    emoji: EMOJI_BY_ID[id],
+    icon: id,
     count,
   }))
   if (stats.symptoms.none > 0) {
     symptomRows.push({
       key: 'aucun',
       label: t('labels.symptomes.aucun'),
-      emoji: EMOJI_BY_ID.aucun,
+      icon: 'aucun',
       count: stats.symptoms.none,
       tone: 'ok',
     })
@@ -142,7 +140,7 @@ function BarCard({ title, rows, emptyText }: BarCardProps) {
           {rows.map((row, index) => (
             <li key={row.key} className="surfrider__bar" data-tone={row.tone}>
               <span className="surfrider__bar-label">
-                {row.emoji && <span aria-hidden="true">{row.emoji} </span>}
+                {row.icon && <Icon name={row.icon} size={16} />}
                 {row.label}
               </span>
               <span className="surfrider__bar-count">{row.count}</span>

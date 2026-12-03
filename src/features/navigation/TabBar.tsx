@@ -1,6 +1,7 @@
 import { motion } from 'motion/react'
 import { useT } from '../../i18n/useT'
 import { ressort } from '../../styles/motion'
+import { Icon } from '../../ui/Icon'
 import { SCREENS, type Screen } from './screens'
 import './TabBar.css'
 
@@ -28,7 +29,10 @@ export function TabBar({ current, onChange }: TabBarProps) {
                 {active && (
                   <motion.span layoutId="tab-bar-active" className="tab-bar__active" transition={ressort} />
                 )}
-                <span className="tab-bar__text">{t(`nav.${screen}`)}</span>
+                <span className="tab-bar__text">
+                  <Icon name={screen} size={18} />
+                  {t(`nav.${screen}`)}
+                </span>
               </button>
             </li>
           )

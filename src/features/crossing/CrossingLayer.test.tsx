@@ -98,13 +98,13 @@ describe('CrossingLayer', () => {
   it('annonce les sessions arrivées chez Surfrider puis acquitte le message', () => {
     const eurotunnel = state({ lastSyncedCount: 2 })
     const { rerender } = renderLayer(eurotunnel)
-    expect(screen.getByText('🌊 Tes 2 sessions sont arrivées chez Surfrider')).toBeTruthy()
+    expect(screen.getByText('Tes 2 sessions sont arrivées chez Surfrider')).toBeTruthy()
     act(() => {
       vi.advanceTimersByTime(TOAST_MS)
     })
     expect(eurotunnel.sync.acknowledgeSynced).toHaveBeenCalledTimes(1)
     rerender(state({ lastSyncedCount: 1 }))
-    expect(screen.getByText('🌊 Ta session est arrivée chez Surfrider')).toBeTruthy()
+    expect(screen.getByText('Ta session est arrivée chez Surfrider')).toBeTruthy()
   })
 
   it('ouvre le quiz dans une fenêtre et le referme', () => {

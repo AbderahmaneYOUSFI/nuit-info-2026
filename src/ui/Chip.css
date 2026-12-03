@@ -47,7 +47,11 @@
   color: var(--ecume);
 }
 
-.chip__emoji {
-  font-size: 1.3rem;
-  line-height: 1;
+.chip__icon {
+  flex: none;
+  color: var(--lagon-fonce);
+}
+
+.chip[aria-pressed='true'] .chip__icon {
+  color: currentColor;
 }

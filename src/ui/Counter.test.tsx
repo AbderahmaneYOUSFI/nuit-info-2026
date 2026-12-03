@@ -8,7 +8,7 @@ function Controlled({ initial = 0 }: { initial?: number }) {
   return (
     <Counter
       label="Surfeurs"
-      emoji="🏄"
+      icon="waterSports"
       value={value}
       onChange={setValue}
       decrementLabel="Retirer un surfeur"

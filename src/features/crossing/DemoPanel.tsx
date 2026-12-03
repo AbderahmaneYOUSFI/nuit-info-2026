@@ -5,6 +5,7 @@ import type { CrossingEvent } from '../../offline/crossing/events'
 import type { CrossingControls } from '../../offline/crossing/useCrossing'
 import type { NetworkStatus } from '../../offline/networkStatus'
 import { doux, ressort } from '../../styles/motion'
+import { Icon } from '../../ui/Icon'
 import './DemoPanel.css'
 
 interface DemoPanelProps {
@@ -117,7 +118,7 @@ export function DemoPanel({ crossing, forcedNetwork, onForceNetwork }: DemoPanel
         whileTap={{ scale: 0.94 }}
         transition={ressort}
       >
-        <span aria-hidden="true">{open ? '✕' : '🚆'}</span>
+        <Icon name={open ? 'close' : 'train'} size={26} />
       </motion.button>
     </div>
   )

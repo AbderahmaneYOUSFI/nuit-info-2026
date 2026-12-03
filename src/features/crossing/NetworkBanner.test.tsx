@@ -35,9 +35,9 @@ describe('NetworkBanner', () => {
     expect(banner).toHaveAttribute('data-status', 'offline')
   })
 
-  it('cache l’emoji aux lecteurs d’écran', () => {
+  it('affiche une icône cachée aux lecteurs d’écran', () => {
     renderBanner('offline')
-    expect(screen.getByText('📴')).toHaveAttribute('aria-hidden', 'true')
+    expect(screen.getByRole('status').querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
   })
 
   it('parle anglais quand la langue est en', () => {

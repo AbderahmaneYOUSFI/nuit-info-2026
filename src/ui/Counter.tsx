@@ -1,11 +1,13 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { useId } from 'react'
 import { doux, ressort } from '../styles/motion'
+import { Icon } from './Icon'
+import type { IconName } from './icons'
 import './Counter.css'
 
 interface CounterProps {
   label: string
-  emoji?: string
+  icon?: IconName
   value: number
   onChange: (next: number) => void
   /** Libellés accessibles des boutons, par exemple « Retirer un surfeur ». */
@@ -14,17 +16,13 @@ interface CounterProps {
 }
 
 /** Compteur à gros boutons − / +, qui ne descend jamais sous 0. */
-export function Counter({ label, emoji, value, onChange, decrementLabel, incrementLabel }: CounterProps) {
+export function Counter({ label, icon, value, onChange, decrementLabel, incrementLabel }: CounterProps) {
   const labelId = useId()
 
   return (
     <div className="counter" role="group" aria-labelledby={labelId}>
       <span className="counter__label" id={labelId}>
-        {emoji && (
-          <span className="counter__emoji" aria-hidden="true">
-            {emoji}{' '}
-          </span>
-        )}
+        {icon && <Icon name={icon} className="counter__icon" />}
         {label}
       </span>
       <div className="counter__controls">

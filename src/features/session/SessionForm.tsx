@@ -227,13 +227,13 @@ export function SessionForm({ onSubmit, today = localToday(), createId = randomI
       <section className="session-form__card" aria-labelledby={`${ids}-attendance`}>
         <h2 id={`${ids}-attendance`}>{t('sessionForm.sections.attendance')}</h2>
         <p className="session-form__hint">{t('sessionForm.hints.attendance')}</p>
-        {ATTENDANCE_KEYS.map(({ id, emoji }) => {
+        {ATTENDANCE_KEYS.map(({ id }) => {
           const label = t(`labels.frequentation.${id}`)
           return (
             <Shake key={id} trigger={shakeFor(`attendance.${id}`)}>
               <Counter
                 label={label}
-                emoji={emoji}
+                icon={id}
                 value={draft.attendance[id] ?? 0}
                 onChange={(value) => setAttendance(id, value)}
                 decrementLabel={t('sessionForm.counter.decrement', { label })}

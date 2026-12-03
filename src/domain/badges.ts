@@ -2,26 +2,25 @@ import type { SurfSession } from './surfSession'
 
 /**
  * Badges de motivation calculés à partir de l'historique des sessions.
- * Le domaine n'expose que des identifiants, des emojis et des seuils :
+ * Le domaine n'expose que des identifiants et des seuils (icônes dans `src/ui/icons.ts`) ;
  * les libellés traduits vivent dans `src/i18n/`.
  */
 
 interface BadgeDefinition<Id extends string> {
   readonly id: Id
-  readonly emoji: string
   /** Valeur à atteindre pour gagner le badge. */
   readonly target: number
 }
 
 /** Badges dans l'ordre d'affichage. */
 export const BADGES = [
-  { id: 'first-session', emoji: '🏄', target: 1 },
-  { id: 'ten-hours', emoji: '⏱️', target: 600 },
-  { id: 'sentinel', emoji: '🔎', target: 5 },
-  { id: 'early-bird', emoji: '🌅', target: 1 },
-  { id: 'winter-surfer', emoji: '❄️', target: 1 },
-  { id: 'explorer', emoji: '🧭', target: 3 },
-  { id: 'regular', emoji: '🌊', target: 10 },
+  { id: 'first-session', target: 1 },
+  { id: 'ten-hours', target: 600 },
+  { id: 'sentinel', target: 5 },
+  { id: 'early-bird', target: 1 },
+  { id: 'winter-surfer', target: 1 },
+  { id: 'explorer', target: 3 },
+  { id: 'regular', target: 10 },
 ] as const satisfies readonly BadgeDefinition<string>[]
 
 export type BadgeId = (typeof BADGES)[number]['id']

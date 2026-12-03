@@ -134,6 +134,9 @@
 }
 
 .session-history__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
   padding: 0.15rem 0.55rem;
   border: 2px solid var(--bordure);
   border-radius: var(--rayon-s);

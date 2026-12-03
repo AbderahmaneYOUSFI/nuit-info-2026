@@ -13,23 +13,21 @@
   "network": {
     "online": "En ligne",
     "degraded": {
-      "icon": "🐢",
       "title": "Connexion faible",
       "detail": "Tes données restent sur ton téléphone."
     },
     "offline": {
-      "icon": "📴",
       "title": "Hors connexion",
       "detail": "L’app continue de marcher, tes sessions sont gardées au chaud."
     }
   },
   "sessionForm": {
     "sections": {
-      "where": "Où et quand ? 📍",
-      "products": "Produits du jour 🧴",
-      "attendance": "Du monde à l’eau ? 🏄",
-      "pollution": "Pollution vue 👀",
-      "symptoms": "Et toi, ça va ? 🩺"
+      "where": "Où et quand ?",
+      "products": "Produits du jour",
+      "attendance": "Du monde à l’eau ?",
+      "pollution": "Pollution vue",
+      "symptoms": "Et toi, ça va ?"
     },
     "hints": {
       "products": "Ce que tu as mis sur toi ou manipulé aujourd’hui.",
@@ -53,45 +51,45 @@
       "decrement": "Un de moins : {label}",
       "increment": "Un de plus : {label}"
     },
-    "submit": "Valider ma session 🤙",
-    "success": "Session enregistrée, merci pour l’océan ! 🌊",
-    "invalid": "Il manque quelques infos, regarde en rouge 👆"
+    "submit": "Valider ma session",
+    "success": "Session enregistrée, merci pour l’océan !",
+    "invalid": "Il manque quelques infos, regarde en rouge"
   },
   "quiz": {
-    "title": "Quiz Océan propre 🐠",
+    "title": "Quiz Océan propre",
     "intro": "Une pause en famille ? Teste tes connaissances sur l’océan, même sans réseau !",
     "modeLegend": "Mode de jeu",
     "modes": {
       "classic": "Classique",
-      "bilingual": "Défi bilingue 🇫🇷🇬🇧"
+      "bilingual": "Défi bilingue"
     },
     "bilingualHint": "La question en français, les réponses en anglais !",
-    "start": "C’est parti ! 🏄",
+    "start": "C’est parti !",
     "progress": "Question {current} sur {total}",
     "score": "Score : {score}",
-    "streak": "Série : {streak} 🔥",
-    "correct": "Bien joué ! 🎉",
+    "streak": "Série : {streak}",
+    "correct": "Bien joué !",
     "wrong": "Raté ! La bonne réponse : {answer}",
-    "next": "Question suivante ➜",
-    "finish": "Voir mon score 🏆",
+    "next": "Question suivante",
+    "finish": "Voir mon score",
     "result": "{score} sur {total} bonnes réponses",
-    "bestStreak": "Meilleure série : {streak} 🔥",
+    "bestStreak": "Meilleure série : {streak}",
     "encouragement": {
-      "perfect": "Sans faute ! Tu es un vrai gardien de l’océan 🌊",
-      "great": "Bravo, l’océan peut compter sur toi ! 🐬",
-      "good": "Pas mal ! Encore une partie pour devenir incollable 🐢",
-      "tryAgain": "Chaque partie t’apprend un geste pour l’océan. On rejoue ? 🐙"
+      "perfect": "Sans faute ! Tu es un vrai gardien de l’océan",
+      "great": "Bravo, l’océan peut compter sur toi !",
+      "good": "Pas mal ! Encore une partie pour devenir incollable",
+      "tryAgain": "Chaque partie t’apprend un geste pour l’océan. On rejoue ?"
     },
-    "replay": "Rejouer 🔁",
+    "replay": "Rejouer",
     "close": "Fermer le quiz"
   },
   "crossing": {
     "panel": {
       "open": "Ouvrir le panneau de démo de la traversée",
       "close": "Fermer le panneau de démo",
-      "title": "Traversée sous la Manche 🚆",
-      "start": "Coquelles ➜ Folkestone",
-      "startReverse": "Folkestone ➜ Coquelles",
+      "title": "Traversée sous la Manche",
+      "start": "Coquelles → Folkestone",
+      "startReverse": "Folkestone → Coquelles",
       "stop": "Arrêter la traversée",
       "progress": "{minute} min sur 35",
       "idle": "Shuttle à quai",
@@ -100,32 +98,32 @@
       "networkAuto": "Réel"
     },
     "events": {
-      "departure": "🚆 Départ de {terminal}, bon voyage !",
-      "tunnelEnter": "🟣 Entrée dans le tunnel : mode nuit activé",
-      "remous": "🌊 Remous sous la Manche, accroche-toi !",
-      "ukBorder": "🇬🇧 Contrôle britannique : bienvenue au Royaume-Uni !",
-      "franceReturn": "🇫🇷 Bienvenue en France !",
-      "familyBreak": "🎲 Pause en famille : place au quiz !",
-      "tunnelExit": "☀️ Sortie du tunnel, retour à la lumière",
-      "arrival": "🎉 Arrivée à {terminal}"
+      "departure": "Départ de {terminal}, bon voyage !",
+      "tunnelEnter": "Entrée dans le tunnel : mode nuit activé",
+      "remous": "Remous sous la Manche, accroche-toi !",
+      "ukBorder": "Contrôle britannique : bienvenue au Royaume-Uni !",
+      "franceReturn": "Bienvenue en France !",
+      "familyBreak": "Pause en famille : place au quiz !",
+      "tunnelExit": "Sortie du tunnel, retour à la lumière",
+      "arrival": "Arrivée à {terminal}"
     },
     "buttons": {
-      "tunnelEnter": "🟣 Tunnel",
-      "remous": "🌊 Remous",
-      "ukBorder": "🇬🇧 Contrôle UK",
-      "franceReturn": "🇫🇷 Retour en France",
-      "familyBreak": "🎲 Pause en famille",
-      "tunnelExit": "☀️ Sortie du tunnel"
+      "tunnelEnter": "Tunnel",
+      "remous": "Remous",
+      "ukBorder": "Contrôle UK",
+      "franceReturn": "Retour en France",
+      "familyBreak": "Pause en famille",
+      "tunnelExit": "Sortie du tunnel"
     }
   },
   "sync": {
     "pendingOne": "⏳ 1 session en attente d’envoi",
     "pendingMany": "⏳ {count} sessions en attente d’envoi",
-    "syncedOne": "🌊 Ta session est arrivée chez Surfrider",
-    "syncedMany": "🌊 Tes {count} sessions sont arrivées chez Surfrider"
+    "syncedOne": "Ta session est arrivée chez Surfrider",
+    "syncedMany": "Tes {count} sessions sont arrivées chez Surfrider"
   },
   "history": {
-    "title": "Mes sessions 🏄",
+    "title": "Mes sessions",
     "empty": "Pas encore de session. Va te mouiller !",
     "statsLabel": "Tes chiffres",
     "sessions": "sessions",
@@ -138,10 +136,10 @@
     "symptoms": "Symptômes"
   },
   "badges": {
-    "title": "Mes badges 🏅",
+    "title": "Mes badges",
     "countOne": "{count} badge sur {total}",
     "countMany": "{count} badges sur {total}",
-    "earned": "Débloqué ✨",
+    "earned": "Débloqué",
     "progress": "{current} / {target}",
     "progressLabel": "Progression : {current} sur {target}",
     "hoursValue": "{h} h",
@@ -177,27 +175,27 @@
     }
   },
   "spot": {
-    "title": "Check du spot 🔭",
+    "title": "Check du spot",
     "picker": "Choisis ton spot",
-    "demo": "🧪 Données de démonstration : pas de prévisions réelles",
+    "demo": "Données de démonstration : pas de prévisions réelles",
     "swell": {
-      "title": "Houle 🌊",
+      "title": "Houle",
       "height": "{value} m",
       "period": "Période {value} s",
       "direction": "Direction {direction} ({deg}°)"
     },
     "wind": {
-      "title": "Vent 💨",
+      "title": "Vent",
       "speed": "{value} km/h",
       "direction": "Direction {direction}",
       "kind": {
-        "offshore": "Offshore : vent de terre, les vagues sont bien lisses 👌",
+        "offshore": "Offshore : vent de terre, les vagues sont bien lisses",
         "onshore": "Onshore : vent du large, ça hache les vagues",
         "sideshore": "Side-shore : vent de côté, ça reste jouable"
       }
     },
     "tide": {
-      "title": "Marée 🌙",
+      "title": "Marée",
       "next": "Prochaine marée",
       "nextValue": "{type} à {time}",
       "tomorrow": "demain",
@@ -207,25 +205,21 @@
       "coefficient": "coef. {value}"
     },
     "water": {
-      "title": "Eau 🌡️",
+      "title": "Eau",
       "temp": "{value} °C"
     },
     "rating": {
       "title": "Verdict",
       "flat": {
-        "emoji": "😴",
         "label": "Flat : profites-en pour ramasser des déchets sur la plage"
       },
       "petit": {
-        "emoji": "🙂",
         "label": "Petit mais surfable : sors le longboard"
       },
       "bon": {
-        "emoji": "🤙",
         "label": "Bon : fonce à l’eau !"
       },
       "gros": {
-        "emoji": "🔥",
         "label": "Gros : réservé aux surfeurs confirmés"
       }
     },
@@ -259,24 +253,24 @@
     "average": "{minutes} min en moyenne",
     "symptomRate": "Sessions avec symptômes",
     "symptomRateValue": "{rate} %",
-    "bySpot": "Sessions par spot 📍",
+    "bySpot": "Sessions par spot",
     "spotLabel": "{spot}, {city}",
-    "pollution": "Pollutions les plus signalées 👀",
-    "noPollution": "Aucune pollution signalée, l’eau a l’air propre 🤙",
-    "symptoms": "Symptômes déclarés 🩺",
-    "noSymptom": "Aucun symptôme déclaré 💪",
-    "export": "Exporter en CSV anonymisé 📤",
+    "pollution": "Pollutions les plus signalées",
+    "noPollution": "Aucune pollution signalée, l’eau a l’air propre",
+    "symptoms": "Symptômes déclarés",
+    "noSymptom": "Aucun symptôme déclaré",
+    "export": "Exporter en CSV anonymisé",
     "exportNote": "Aucune donnée nominative : ni nom, ni identifiant.",
-    "exported": "Fichier {fileName} prêt ✅",
+    "exported": "Fichier {fileName} prêt",
     "exportFailed": "L’export n’a pas marché, réessaie."
   },
   "nav": {
     "label": "Navigation principale",
-    "session": "🏄 Saisie",
-    "spot": "🔭 Spot",
-    "history": "📜 Historique",
-    "badges": "🏅 Badges",
-    "surfrider": "💚 Surfrider"
+    "session": "Saisie",
+    "spot": "Spot",
+    "history": "Historique",
+    "badges": "Badges",
+    "surfrider": "Surfrider"
   },
   "labels": {
     "produits": {

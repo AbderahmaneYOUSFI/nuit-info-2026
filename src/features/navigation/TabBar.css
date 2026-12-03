@@ -48,6 +48,9 @@
 
 .tab-bar__text {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
 }
 
 .tab-bar__tab:focus-visible {

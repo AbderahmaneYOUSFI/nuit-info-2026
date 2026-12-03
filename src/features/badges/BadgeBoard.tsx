@@ -5,6 +5,7 @@ import type { SurfSession } from '../../domain/surfSession'
 import type { TranslateFn } from '../../i18n/languageContext'
 import { useT } from '../../i18n/useT'
 import { rebond, ressort } from '../../styles/motion'
+import { Icon } from '../../ui/Icon'
 import './BadgeBoard.css'
 
 interface BadgeBoardProps {
@@ -39,7 +40,7 @@ export function BadgeBoard({ sessions }: BadgeBoardProps) {
       </div>
 
       <ul className="badge-board__grid">
-        {BADGES.map(({ id, emoji }, index) => {
+        {BADGES.map(({ id }, index) => {
           const isEarned = earned.has(id)
           const { current, target } = progress[id]
           const currentText = displayValue(id, current, t)
@@ -50,13 +51,13 @@ export function BadgeBoard({ sessions }: BadgeBoardProps) {
               className="badge-board__badge"
               data-earned={isEarned}
               initial={
-                isEarned ? { opacity: 0, scale: 0.6, rotate: -8 } : { opacity: 0, y: 12 }
+                isEarned ? { opacity: 0, scale: 0.7, rotateY: -180 } : { opacity: 0, y: 12 }
               }
-              animate={isEarned ? { opacity: 1, scale: 1, rotate: 0 } : { opacity: 1, y: 0 }}
+              animate={isEarned ? { opacity: 1, scale: 1, rotateY: 0 } : { opacity: 1, y: 0 }}
               transition={{ ...(isEarned ? rebond : ressort), delay: index * STAGGER }}
             >
-              <span className="badge-board__emoji" aria-hidden="true">
-                {emoji}
+              <span className="badge-board__medal">
+                <Icon name={id} size={30} />
               </span>
               <h3 className="badge-board__name">{t(`badges.items.${id}.name`)}</h3>
               <p className="badge-board__description">{t(`badges.items.${id}.description`)}</p>

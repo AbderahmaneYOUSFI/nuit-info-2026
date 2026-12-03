@@ -2,6 +2,8 @@ import { motion } from 'motion/react'
 import { useState } from 'react'
 import { useT } from '../../i18n/useT'
 import { Chip } from '../../ui/Chip'
+import { Icon } from '../../ui/Icon'
+import type { IconName } from '../../ui/icons'
 import { doux, ressort } from '../../styles/motion'
 import {
   SPOTS,
@@ -10,9 +12,18 @@ import {
   toCardinal,
   toHhMm,
   windKind,
+  type ConditionsRating,
   type Spot,
 } from './spotConditions'
 import './SpotCard.css'
+
+/** Icône du verdict : de la plage à nettoyer jusqu'aux grosses vagues. */
+const RATING_ICONS: Record<ConditionsRating, IconName> = {
+  flat: 'leaf',
+  petit: 'swell',
+  bon: 'thumbs',
+  gros: 'streak',
+}
 
 interface SpotCardProps {
   /** Heure de référence pour la prochaine marée (par défaut : ouverture de la fiche). */
@@ -56,6 +67,7 @@ export function SpotCard({ now, spots = SPOTS }: SpotCardProps) {
         {t('spot.title')}
       </h2>
       <p className="spot__demo" role="note">
+        <Icon name="demo" size={16} />
         {t('spot.demo')}
       </p>
 
@@ -63,7 +75,7 @@ export function SpotCard({ now, spots = SPOTS }: SpotCardProps) {
         {spots.map((s) => (
           <Chip
             key={s.id}
-            emoji="📍"
+            icon="location"
             label={s.city}
             pressed={s.id === spot.id}
             onToggle={() => setSelectedId(s.id)}
@@ -89,8 +101,8 @@ export function SpotCard({ now, spots = SPOTS }: SpotCardProps) {
         </header>
 
         <div className={`spot-card__rating spot-card__rating--${rating}`}>
-          <span className="spot-card__rating-emoji" aria-hidden="true">
-            {t(`spot.rating.${rating}.emoji`)}
+          <span className="spot-card__rating-icon">
+            <Icon name={RATING_ICONS[rating]} size={28} />
           </span>
           <span>
             <span className="spot-card__label">{t('spot.rating.title')}</span>
@@ -100,7 +112,10 @@ export function SpotCard({ now, spots = SPOTS }: SpotCardProps) {
 
         <div className="spot-card__grid">
           <section className="spot-card__block spot-card__block--swell">
-            <h4 className="spot-card__label">{t('spot.swell.title')}</h4>
+            <h4 className="spot-card__label spot-card__label--icon">
+              <Icon name="swell" size={16} />
+              {t('spot.swell.title')}
+            </h4>
             <p className="spot-card__hero">
               {t('spot.swell.height', { value: formatNumber(spot.swell.heightM) })}
             </p>
@@ -115,7 +130,10 @@ export function SpotCard({ now, spots = SPOTS }: SpotCardProps) {
           </section>
 
           <section className="spot-card__block">
-            <h4 className="spot-card__label">{t('spot.wind.title')}</h4>
+            <h4 className="spot-card__label spot-card__label--icon">
+              <Icon name="wind" size={16} />
+              {t('spot.wind.title')}
+            </h4>
             <p className="spot-card__value">
               {t('spot.wind.speed', { value: spot.wind.speedKmh })}
             </p>
@@ -131,14 +149,20 @@ export function SpotCard({ now, spots = SPOTS }: SpotCardProps) {
           </section>
 
           <section className="spot-card__block">
-            <h4 className="spot-card__label">{t('spot.water.title')}</h4>
+            <h4 className="spot-card__label spot-card__label--icon">
+              <Icon name="water" size={16} />
+              {t('spot.water.title')}
+            </h4>
             <p className="spot-card__value">
               {t('spot.water.temp', { value: formatNumber(spot.waterTempC) })}
             </p>
           </section>
 
           <section className="spot-card__block spot-card__block--tide">
-            <h4 className="spot-card__label">{t('spot.tide.title')}</h4>
+            <h4 className="spot-card__label spot-card__label--icon">
+              <Icon name="tide" size={16} />
+              {t('spot.tide.title')}
+            </h4>
             {upcoming && (
               <p className="spot-card__next-tide">
                 <span>{t('spot.tide.next')}</span>{' '}

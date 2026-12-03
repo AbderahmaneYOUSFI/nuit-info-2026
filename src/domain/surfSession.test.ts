@@ -82,11 +82,10 @@ describe('listes de référence', () => {
     ])
   })
 
-  it('associe un emoji non vide et un identifiant unique à chaque entrée', () => {
+  it('associe un identifiant unique à chaque entrée', () => {
     for (const list of [PRODUCTS, POLLUTION_SIGNS, SYMPTOMS, ATTENDANCE_KEYS]) {
       const ids = list.map((entry) => entry.id)
       expect(new Set(ids).size).toBe(ids.length)
-      for (const entry of list) expect(entry.emoji.length).toBeGreaterThan(0)
     }
   })
 })

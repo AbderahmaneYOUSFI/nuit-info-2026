@@ -27,8 +27,7 @@
 }
 
 .network-banner__icon {
-  font-size: 1.5rem;
-  line-height: 1;
+  flex: none;
 }
 
 .network-banner__title {

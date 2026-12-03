@@ -35,7 +35,7 @@ function openPanel() {
 }
 
 describe('DemoPanel', () => {
-  it('reste fermé derrière le bouton 🚆', () => {
+  it('reste fermé derrière le bouton', () => {
     renderPanel()
     const toggle = screen.getByRole('button', { name: /Ouvrir le panneau/ })
     expect(toggle.getAttribute('aria-expanded')).toBe('false')
@@ -54,8 +54,8 @@ describe('DemoPanel', () => {
   it('lance la traversée dans les deux sens', () => {
     const { crossing } = renderPanel()
     openPanel()
-    fireEvent.click(screen.getByRole('button', { name: 'Coquelles ➜ Folkestone' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Folkestone ➜ Coquelles' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Coquelles → Folkestone' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Folkestone → Coquelles' }))
     expect(crossing.start).toHaveBeenNthCalledWith(1, 'fr-to-uk')
     expect(crossing.start).toHaveBeenNthCalledWith(2, 'uk-to-fr')
   })
@@ -71,9 +71,9 @@ describe('DemoPanel', () => {
   it('déclenche chaque événement à la main', () => {
     const { crossing } = renderPanel()
     openPanel()
-    fireEvent.click(screen.getByRole('button', { name: '🟣 Tunnel' }))
-    fireEvent.click(screen.getByRole('button', { name: '🌊 Remous' }))
-    fireEvent.click(screen.getByRole('button', { name: '🎲 Pause en famille' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tunnel' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Remous' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Pause en famille' }))
     expect(crossing.trigger).toHaveBeenNthCalledWith(1, { type: 'tunnelEnter' })
     expect(crossing.trigger).toHaveBeenNthCalledWith(2, { type: 'remous' })
     expect(crossing.trigger).toHaveBeenNthCalledWith(3, { type: 'familyBreak' })

@@ -2,52 +2,51 @@ import { isValidTime, sessionDurationMinutes } from './session'
 
 /**
  * Modèle d'une session de surf remontée à Surfrider.
- * Le domaine ne contient que des identifiants stables et des emojis :
+ * Le domaine ne contient que des identifiants stables (les icônes sont dans `src/ui/icons.ts`) ;
  * les libellés traduits vivent dans `src/i18n/`.
  */
 
 interface ReferenceEntry<Id extends string> {
   readonly id: Id
-  readonly emoji: string
 }
 
 /** Produits utilisés dans la journée, dans l'ordre de la fiche Surfrider. */
 export const PRODUCTS = [
-  { id: 'creme-solaire', emoji: '🧴' },
-  { id: 'creme-hydratante', emoji: '💧' },
-  { id: 'maquillage', emoji: '💄' },
-  { id: 'parfum-deodorant', emoji: '🌸' },
-  { id: 'cigarette', emoji: '🚬' },
-  { id: 'essence', emoji: '⛽' },
-  { id: 'engrais-pesticides', emoji: '🌾' },
-  { id: 'peintures', emoji: '🎨' },
-  { id: 'autre', emoji: '➕' },
+  { id: 'creme-solaire' },
+  { id: 'creme-hydratante' },
+  { id: 'maquillage' },
+  { id: 'parfum-deodorant' },
+  { id: 'cigarette' },
+  { id: 'essence' },
+  { id: 'engrais-pesticides' },
+  { id: 'peintures' },
+  { id: 'autre' },
 ] as const satisfies readonly ReferenceEntry<string>[]
 
 /** Signes de pollution visible observés sur le spot. */
 export const POLLUTION_SIGNS = [
-  { id: 'dechets', emoji: '🗑️' },
-  { id: 'mousse', emoji: '🫧' },
-  { id: 'couleur-anormale', emoji: '🟤' },
-  { id: 'odeur', emoji: '👃' },
-  { id: 'hydrocarbures', emoji: '🛢️' },
+  { id: 'dechets' },
+  { id: 'mousse' },
+  { id: 'couleur-anormale' },
+  { id: 'odeur' },
+  { id: 'hydrocarbures' },
 ] as const satisfies readonly ReferenceEntry<string>[]
 
 /** Symptômes après la session. `aucun` est exclusif. */
 export const SYMPTOMS = [
-  { id: 'otite', emoji: '👂' },
-  { id: 'gastro-enterite', emoji: '🤢' },
-  { id: 'irritation-peau', emoji: '🔴' },
-  { id: 'aucun', emoji: '✅' },
+  { id: 'otite' },
+  { id: 'gastro-enterite' },
+  { id: 'irritation-peau' },
+  { id: 'aucun' },
 ] as const satisfies readonly ReferenceEntry<string>[]
 
 /** Catégories de fréquentation du spot (compteurs entiers ≥ 0). */
 export const ATTENDANCE_KEYS = [
-  { id: 'swimmers', emoji: '🏊' },
-  { id: 'waterSports', emoji: '🏄' },
-  { id: 'fishingBoats', emoji: '🎣' },
-  { id: 'leisureBoats', emoji: '🚤' },
-  { id: 'sailingBoats', emoji: '⛵' },
+  { id: 'swimmers' },
+  { id: 'waterSports' },
+  { id: 'fishingBoats' },
+  { id: 'leisureBoats' },
+  { id: 'sailingBoats' },
 ] as const satisfies readonly ReferenceEntry<string>[]
 
 export type Product = (typeof PRODUCTS)[number]['id']

@@ -20,10 +20,9 @@ function session(overrides: Partial<SurfSession> = {}): SurfSession {
 }
 
 describe('BADGES', () => {
-  it('a des identifiants uniques et un emoji chacun', () => {
+  it('a des identifiants uniques', () => {
     const ids = BADGES.map((badge) => badge.id)
     expect(new Set(ids).size).toBe(ids.length)
-    for (const badge of BADGES) expect(badge.emoji).not.toBe('')
   })
 
   it('a des seuils entiers strictement positifs', () => {

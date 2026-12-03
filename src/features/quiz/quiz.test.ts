@@ -16,7 +16,6 @@ function makeQuestion(id: string, correctIndex = 0): QuizQuestion {
   return {
     id,
     theme: 'dechets',
-    emoji: '🐟',
     question: { fr: `Question ${id}`, en: `Question ${id}` },
     answers: [
       { fr: 'A', en: 'A' },

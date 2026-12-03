@@ -5,6 +5,7 @@ import { POLLUTION_SIGNS, SYMPTOMS, type SurfSession } from '../../domain/surfSe
 import { useT } from '../../i18n/useT'
 import { ressort } from '../../styles/motion'
 import { formatWaterTime } from './formatWaterTime'
+import { Icon } from '../../ui/Icon'
 import './SessionHistory.css'
 
 interface SessionHistoryProps {
@@ -129,9 +130,9 @@ function SessionItem({ session, index }: SessionItemProps) {
 
       {pollution.length > 0 && (
         <ul className="session-history__tags is-pollution" aria-label={t('history.pollution')}>
-          {pollution.map(({ id, emoji }) => (
+          {pollution.map(({ id }) => (
             <li key={id} className="session-history__tag">
-              <span aria-hidden="true">{emoji}</span> {t(`labels.pollution.${id}`)}
+              <Icon name={id} size={16} /> {t(`labels.pollution.${id}`)}
             </li>
           ))}
         </ul>
@@ -139,9 +140,9 @@ function SessionItem({ session, index }: SessionItemProps) {
 
       {symptoms.length > 0 && (
         <ul className="session-history__tags is-symptoms" aria-label={t('history.symptoms')}>
-          {symptoms.map(({ id, emoji }) => (
+          {symptoms.map(({ id }) => (
             <li key={id} className="session-history__tag">
-              <span aria-hidden="true">{emoji}</span> {t(`labels.symptomes.${id}`)}
+              <Icon name={id} size={16} /> {t(`labels.symptomes.${id}`)}
             </li>
           ))}
         </ul>

@@ -63,22 +63,22 @@ describe('SurfriderDashboard', () => {
     ])
   })
 
-  it('montre les pollutions signalées avec emoji et libellé', () => {
+  it('montre les pollutions signalées avec icône et libellé', () => {
     renderDashboard(SAMPLE_SESSIONS)
     expect(rowsOf(/Pollutions les plus signalées/)).toEqual([
-      '🗑️ Déchets3',
-      '🛢️ Hydrocarbures1',
-      '🫧 Mousse1',
+      'Déchets3',
+      'Hydrocarbures1',
+      'Mousse1',
     ])
-    expect(screen.getByText('🗑️')).toHaveAttribute('aria-hidden', 'true')
+    expect(document.querySelector('.surfrider__bar-label svg')).toHaveAttribute('aria-hidden', 'true')
   })
 
   it('distingue les symptômes de « en pleine forme »', () => {
     renderDashboard(SAMPLE_SESSIONS)
     expect(rowsOf(/Symptômes déclarés/)).toEqual([
-      '👂 Otite2',
-      '🔴 Irritation de la peau1',
-      '✅ Rien, en pleine forme2',
+      'Otite2',
+      'Irritation de la peau1',
+      'Rien, en pleine forme2',
     ])
     const healthy = screen.getByText('Rien, en pleine forme').closest('li')
     expect(healthy).toHaveAttribute('data-tone', 'ok')
@@ -87,9 +87,9 @@ describe('SurfriderDashboard', () => {
   it('dit quand rien n’a été signalé', () => {
     renderDashboard([makeSession({ symptoms: [] })])
     expect(
-      screen.getByText('Aucune pollution signalée, l’eau a l’air propre 🤙'),
+      screen.getByText('Aucune pollution signalée, l’eau a l’air propre'),
     ).toBeInTheDocument()
-    expect(screen.getByText('Aucun symptôme déclaré 💪')).toBeInTheDocument()
+    expect(screen.getByText('Aucun symptôme déclaré')).toBeInTheDocument()
   })
 
   it('exporte un CSV anonymisé et l’annonce', () => {
@@ -120,7 +120,7 @@ describe('SurfriderDashboard', () => {
   it('parle anglais', () => {
     renderDashboard(SAMPLE_SESSIONS, 'en')
     expect(screen.getByRole('heading', { level: 2, name: 'For Surfrider' })).toBeInTheDocument()
-    expect(rowsOf(/Most reported pollution/)[0]).toBe('🗑️ Litter3')
+    expect(rowsOf(/Most reported pollution/)[0]).toBe('Litter3')
     expect(screen.getByRole('button', { name: /Export anonymised CSV/ })).toBeEnabled()
     expect(screen.getByText('No personal data: no name, no identifier.')).toBeInTheDocument()
   })

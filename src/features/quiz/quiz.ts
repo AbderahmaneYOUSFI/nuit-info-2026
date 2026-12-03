@@ -12,7 +12,6 @@ export type QuizTheme = 'dechets' | 'plage' | 'animaux' | 'surfrider'
 export interface QuizQuestion {
   id: string
   theme: QuizTheme
-  emoji: string
   question: LocalizedText
   answers: readonly LocalizedText[]
   correctIndex: number
