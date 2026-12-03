@@ -1,0 +1,17 @@
+name: "TPS Challenge — Appel de l'usine qualité"
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: read
+jobs:
+  tps-challenge:
+    uses: Haingue/nuitdelinfo2026/.github/workflows/quality.yml@v1
+    with:
+      team-name: "(CLUBBIZARRE × AWAVE × AKIIRRAN.MP3)²"
+      identity-hash: "13c6f1e91a31af5d34967d10e63864e49a5791bd968ca731de3b8392df08d876"
+      sonar-org: "abderahmaneyousfi"
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
