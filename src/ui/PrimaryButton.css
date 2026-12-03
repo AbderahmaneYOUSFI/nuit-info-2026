@@ -1,0 +1,35 @@
+/* Texte blanc (--surface) sur --lagon-fonce : contraste suffisant. */
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 56px;
+  padding: 0.9rem 1.5rem;
+  border: 0;
+  border-radius: var(--rayon-pilule);
+  background: var(--lagon-fonce);
+  color: var(--surface);
+  font-family: var(--font-titre);
+  font-size: 1.25rem;
+  font-weight: 600;
+  box-shadow: var(--ombre);
+  cursor: pointer;
+  transition: box-shadow 0.1s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-theme='dark'] .primary-button {
+  color: var(--ecume);
+}
+
+/* L'ombre posée s'écrase pendant que motion descend le bouton de 4 px. */
+.primary-button:active {
+  box-shadow: none;
+}
+
+.primary-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

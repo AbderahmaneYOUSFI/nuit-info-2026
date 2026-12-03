@@ -1,0 +1,53 @@
+.chip-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.chip-group__legend {
+  padding: 0;
+  margin-bottom: 0.6rem;
+  font-weight: 700;
+  color: var(--houle);
+}
+
+.chip-group__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 48px;
+  padding: 0.5rem 0.9rem;
+  border: 2px solid var(--bordure);
+  border-radius: var(--rayon-pilule);
+  background: var(--surface);
+  color: var(--abysse);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Texte --abysse sur --lagon (le blanc n'a pas assez de contraste). */
+.chip[aria-pressed='true'] {
+  background: var(--lagon);
+  border-color: var(--lagon-fonce);
+}
+
+[data-theme='dark'] .chip[aria-pressed='true'] {
+  color: var(--ecume);
+}
+
+.chip__emoji {
+  font-size: 1.3rem;
+  line-height: 1;
+}

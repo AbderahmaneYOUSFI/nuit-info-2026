@@ -1,0 +1,54 @@
+.counter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.4rem 0;
+}
+
+.counter__label {
+  font-weight: 700;
+}
+
+.counter__emoji {
+  font-size: 1.3rem;
+}
+
+.counter__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.counter__button {
+  width: 52px;
+  height: 52px;
+  border: 2px solid var(--lagon-fonce);
+  border-radius: var(--rayon-pilule);
+  background: var(--surface);
+  color: var(--lagon-fonce);
+  font-family: var(--font-titre);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.counter__button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.counter__value {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.5ch;
+  overflow: hidden;
+  font-family: var(--font-titre);
+  font-size: 1.9rem;
+  font-weight: 600;
+}
+
+.counter__digit {
+  display: inline-block;
+}
