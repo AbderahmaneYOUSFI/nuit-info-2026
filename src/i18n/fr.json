@@ -137,6 +137,45 @@
     "pollution": "Pollution signalée",
     "symptoms": "Symptômes"
   },
+  "badges": {
+    "title": "Mes badges 🏅",
+    "countOne": "{count} badge sur {total}",
+    "countMany": "{count} badges sur {total}",
+    "earned": "Débloqué ✨",
+    "progress": "{current} / {target}",
+    "progressLabel": "Progression : {current} sur {target}",
+    "hoursValue": "{h} h",
+    "items": {
+      "first-session": {
+        "name": "Première vague",
+        "description": "Enregistre ta première session."
+      },
+      "ten-hours": {
+        "name": "Poisson des mers",
+        "description": "Cumule 10 heures dans l’eau."
+      },
+      "sentinel": {
+        "name": "Sentinelle",
+        "description": "Signale 5 pollutions à Surfrider."
+      },
+      "early-bird": {
+        "name": "Lève-tôt",
+        "description": "Entre dans l’eau avant 7 h."
+      },
+      "winter-surfer": {
+        "name": "Surfeur d’hiver",
+        "description": "Surfe en décembre, janvier ou février."
+      },
+      "explorer": {
+        "name": "Explorateur",
+        "description": "Surfe sur 3 spots différents."
+      },
+      "regular": {
+        "name": "Habitué",
+        "description": "Enregistre 10 sessions."
+      }
+    }
+  },
   "spot": {
     "title": "Check du spot 🔭",
     "picker": "Choisis ton spot",

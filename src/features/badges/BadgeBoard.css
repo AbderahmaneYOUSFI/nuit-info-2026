@@ -1,0 +1,166 @@
+.badge-board {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 1rem;
+  color: var(--abysse);
+  font-family: var(--font-texte);
+}
+
+.badge-board__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.badge-board__title {
+  margin: 0;
+  font-family: var(--font-titre);
+  font-weight: 600;
+  font-size: clamp(1.6rem, 6vw, 2.4rem);
+  line-height: 1.05;
+}
+
+.badge-board__count {
+  margin: 0;
+  color: var(--houle);
+  font-weight: 700;
+}
+
+.badge-board__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.badge-board__badge {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.9rem 0.75rem;
+  background: var(--surface);
+  border: 2px solid var(--bordure);
+  border-radius: var(--rayon-m);
+  text-align: center;
+}
+
+.badge-board__badge[data-earned='true'] {
+  border-color: var(--soleil);
+  box-shadow: var(--ombre);
+}
+
+/* Éclat --soleil après l'arrivée du badge */
+.badge-board__badge[data-earned='true']::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 3px solid var(--soleil);
+  opacity: 0;
+  pointer-events: none;
+  animation: badge-eclat 0.5s ease-out 0.3s both;
+}
+
+@keyframes badge-eclat {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+
+.badge-board__emoji {
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: var(--rayon-pilule);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.badge-board__badge[data-earned='true'] .badge-board__emoji {
+  background: var(--soleil);
+}
+
+.badge-board__badge[data-earned='false'] .badge-board__emoji {
+  background: var(--ecume);
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+.badge-board__name {
+  margin: 0;
+  font-family: var(--font-titre);
+  font-weight: 600;
+  font-size: 1.1rem;
+  line-height: 1.1;
+}
+
+.badge-board__description {
+  margin: 0;
+  color: var(--houle);
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+
+.badge-board__earned {
+  margin: 0.25rem 0 0;
+  color: var(--abysse);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.badge-board__progress {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  margin-top: 0.25rem;
+  color: var(--houle);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-board__progress progress {
+  flex: 1;
+  min-width: 0;
+  height: 0.6rem;
+  appearance: none;
+  border: none;
+  border-radius: var(--rayon-pilule);
+  background: var(--bordure);
+  overflow: hidden;
+}
+
+.badge-board__progress progress::-webkit-progress-bar {
+  background: var(--bordure);
+  border-radius: var(--rayon-pilule);
+}
+
+.badge-board__progress progress::-webkit-progress-value {
+  background: var(--lagon);
+  border-radius: var(--rayon-pilule);
+}
+
+.badge-board__progress progress::-moz-progress-bar {
+  background: var(--lagon);
+  border-radius: var(--rayon-pilule);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge-board__badge[data-earned='true']::after {
+    animation: none;
+  }
+}

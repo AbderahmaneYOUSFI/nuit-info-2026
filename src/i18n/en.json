@@ -137,6 +137,45 @@
     "pollution": "Pollution reported",
     "symptoms": "Symptoms"
   },
+  "badges": {
+    "title": "My badges 🏅",
+    "countOne": "{count} of {total} badges",
+    "countMany": "{count} of {total} badges",
+    "earned": "Unlocked ✨",
+    "progress": "{current} / {target}",
+    "progressLabel": "Progress: {current} of {target}",
+    "hoursValue": "{h}h",
+    "items": {
+      "first-session": {
+        "name": "First wave",
+        "description": "Log your first session."
+      },
+      "ten-hours": {
+        "name": "Sea fish",
+        "description": "Spend 10 hours in the water."
+      },
+      "sentinel": {
+        "name": "Sentinel",
+        "description": "Report 5 pollution signs to Surfrider."
+      },
+      "early-bird": {
+        "name": "Early bird",
+        "description": "Get in the water before 7 am."
+      },
+      "winter-surfer": {
+        "name": "Winter surfer",
+        "description": "Surf in December, January or February."
+      },
+      "explorer": {
+        "name": "Explorer",
+        "description": "Surf 3 different spots."
+      },
+      "regular": {
+        "name": "Regular",
+        "description": "Log 10 sessions."
+      }
+    }
+  },
   "spot": {
     "title": "Spot check 🔭",
     "picker": "Pick your spot",
