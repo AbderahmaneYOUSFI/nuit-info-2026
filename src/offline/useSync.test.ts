@@ -174,3 +174,31 @@ describe('useSync', () => {
     expect(result.current.pending).toBe(0)
   })
 })
+
+describe('useSync en cas de stockage en panne', () => {
+  function brokenStorage(): SessionStorage {
+    const fail = () => Promise.reject(new Error('disque plein'))
+    return {
+      ...createMemoryStorage(),
+      getQueue: fail,
+      updateQueue: fail,
+    }
+  }
+
+  it('garde un compteur à 0 sans planter si la file est illisible', async () => {
+    const storage = brokenStorage()
+    const getQueue = vi.spyOn(storage, 'getQueue')
+    const { result } = renderSync(storage, createFakeSender(), 'offline')
+    await waitFor(() => expect(getQueue).toHaveBeenCalled())
+    expect(result.current.pending).toBe(0)
+  })
+
+  it('ne plante pas si le vidage automatique échoue au retour du réseau', async () => {
+    const storage = brokenStorage()
+    const updateQueue = vi.spyOn(storage, 'updateQueue')
+    const getQueue = vi.spyOn(storage, 'getQueue')
+    const { result } = renderSync(storage, createFakeSender(), 'online')
+    await waitFor(() => expect(getQueue.mock.calls.length + updateQueue.mock.calls.length).toBeGreaterThan(1))
+    expect(result.current.lastSyncedCount).toBe(0)
+  })
+})

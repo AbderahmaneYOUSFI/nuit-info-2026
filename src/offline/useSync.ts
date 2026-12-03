@@ -28,6 +28,14 @@ export interface SyncState {
   acknowledgeSynced: () => void
 }
 
+/**
+ * Un stockage ou un envoi en échec ne casse pas l'interface : on garde le compteur affiché,
+ * la file est intacte et sera relue au prochain essai.
+ */
+function keepCurrentState(): void {
+  // Rien à faire volontairement.
+}
+
 /** Branche la file d'envoi sur l'état réseau : elle se vide au passage à `online`. */
 export function useSync({ storage, sender, status, now = Date.now }: UseSyncOptions): SyncState {
   const [pending, setPending] = useState(0)
@@ -80,16 +88,21 @@ export function useSync({ storage, sender, status, now = Date.now }: UseSyncOpti
   // Compteur initial : la file a pu être remplie lors d'une visite précédente.
   useEffect(() => {
     let cancelled = false
-    storage.getQueue().then((queue) => {
-      if (!cancelled) setPending(pendingCount(queue))
-    })
+    // `void` : promesse volontairement non attendue, son échec est traité dans la chaîne.
+    void storage
+      .getQueue()
+      .then((queue) => {
+        if (!cancelled) setPending(pendingCount(queue))
+      })
+      .catch(keepCurrentState)
     return () => {
       cancelled = true
     }
   }, [storage])
 
   useEffect(() => {
-    if (status === 'online') flush()
+    // `void` : en cas d'échec, les sessions restent dans la file et repartiront au prochain retour du réseau.
+    if (status === 'online') void flush().catch(keepCurrentState)
   }, [status, flush])
 
   return {
