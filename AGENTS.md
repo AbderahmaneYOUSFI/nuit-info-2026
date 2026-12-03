@@ -88,7 +88,11 @@ Les tests vivent à côté du code (`x.ts` et `x.test.ts`). Toute logique qui pe
 - `<output>` a le rôle ARIA `status` : on le cible avec `getByRole('status')`.
 - Le service worker n'est actif qu'avec `npm run build && npm run preview`, jamais en `npm run dev`.
 - `motion` dans jsdom : les animations ne se jouent pas. Tester l'état final (texte, attributs, classes), jamais les étapes intermédiaires.
-- Le scan Toyota échoue actuellement à cause d'un bug de leur côté sur le nom d'équipe (issue Haingue/nuitdelinfo2026#96). Ce n'est pas notre code.
+- **Promesses** : toute promesse lancée sans `await` (dans un hook, un handler, un `useEffect`) doit être préfixée par `void` ou finir par `.catch(...)`. Sinon SonarCloud compte un bug et la fiabilité du Quality Gate passe au rouge.
+- **Traductions** : les textes sont dans `src/i18n/fr.json` et `src/i18n/en.json`. `fr.ts` et `en.ts` ne font que le typage (une clé manquante en anglais est une erreur de compilation). Les données répétitives (questions du quiz, spots…) vont aussi en JSON : SonarCloud compterait leur structure en TypeScript comme de la duplication.
+- La « vulnérabilité » SonarCloud sur `appeler-tps-challenge.yml` (référence `@v1` au lieu d'un SHA) a été marquée « Accepted » avec justification, car le fichier est imposé par Toyota. Signalé aux organisateurs (issue Haingue/nuitdelinfo2026#96).
+- Vitest lancé depuis Git Bash avec un chemin en `c:` minuscule échoue (« failed to find the current suite ») : lancer les tests depuis PowerShell, ou depuis `C:/...`.
+- Deux sessions peuvent travailler dans ce dossier en même temps : committer uniquement ses fichiers avec `git commit -m "..." -- fichier1 fichier2`, jamais `git add -A`, `git stash`, `git checkout --` ni `git reset`.
 
 ## Ne jamais faire
 
