@@ -6,11 +6,14 @@ import { createRoot } from 'react-dom/client'
 import './styles/tokens.css'
 import './index.css'
 import App from './App.tsx'
+import { LanguageProvider } from './i18n/LanguageProvider'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <MotionConfig reducedMotion="user">
-      <App />
+      <LanguageProvider>
+        <App />
+      </LanguageProvider>
     </MotionConfig>
   </StrictMode>,
 )
