@@ -124,6 +124,19 @@
     "syncedOne": "🌊 Your session reached Surfrider",
     "syncedMany": "🌊 Your {count} sessions reached Surfrider"
   },
+  "history": {
+    "title": "My sessions 🏄",
+    "empty": "No session yet. Go get wet!",
+    "statsLabel": "Your numbers",
+    "sessions": "sessions",
+    "timeInWater": "in the water",
+    "topSpot": "favourite spot",
+    "hours": "{h}h {m}",
+    "minutes": "{m} min",
+    "entry": "{date} at {time}",
+    "pollution": "Pollution reported",
+    "symptoms": "Symptoms"
+  },
   "spot": {
     "title": "Spot check 🔭",
     "picker": "Pick your spot",
