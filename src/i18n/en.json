@@ -1,0 +1,133 @@
+{
+  "app": {
+    "title": "Surf Tracker",
+    "tagline": "Your sessions, the ocean’s health.",
+    "savedCount": "Sessions logged this time: {count}"
+  },
+  "session": {
+    "new": "New session",
+    "entry": "Into the water",
+    "exit": "Out of the water",
+    "duration": "Session length"
+  },
+  "network": {
+    "online": "Online",
+    "degraded": {
+      "icon": "🐢",
+      "title": "Weak connection",
+      "detail": "Your data stays safe on your phone."
+    },
+    "offline": {
+      "icon": "📴",
+      "title": "Offline",
+      "detail": "The app keeps working, your sessions are kept safe."
+    }
+  },
+  "sessionForm": {
+    "sections": {
+      "where": "Where and when? 📍",
+      "products": "Today’s products 🧴",
+      "attendance": "Crowded out there? 🏄",
+      "pollution": "Pollution spotted 👀",
+      "symptoms": "And you, feeling OK? 🩺"
+    },
+    "hints": {
+      "products": "What you put on or handled today.",
+      "attendance": "A rough guess is fine.",
+      "pollution": "Saw nothing? Leave it blank.",
+      "symptoms": "After the session."
+    },
+    "fields": {
+      "city": "Town",
+      "cityPlaceholder": "Biarritz",
+      "spot": "Spot",
+      "spotPlaceholder": "La Côte des Basques",
+      "date": "Date",
+      "startTime": "Into the water",
+      "endTime": "Out of the water",
+      "duration": "Time in the water",
+      "otherProduct": "What was the other product?",
+      "otherProductPlaceholder": "Monoi oil…"
+    },
+    "counter": {
+      "decrement": "One less: {label}",
+      "increment": "One more: {label}"
+    },
+    "submit": "Log my session 🤙",
+    "success": "Session saved, the ocean thanks you! 🌊",
+    "invalid": "A few things are missing, check the red bits 👆"
+  },
+  "quiz": {
+    "title": "Clean Ocean Quiz 🐠",
+    "intro": "Family break? Test what you know about the ocean, even without a signal!",
+    "modeLegend": "Game mode",
+    "modes": {
+      "classic": "Classic",
+      "bilingual": "Bilingual challenge 🇬🇧🇫🇷"
+    },
+    "bilingualHint": "The question in English, the answers in French!",
+    "start": "Let’s go! 🏄",
+    "progress": "Question {current} of {total}",
+    "score": "Score: {score}",
+    "streak": "Streak: {streak} 🔥",
+    "correct": "Well done! 🎉",
+    "wrong": "Missed! The right answer: {answer}",
+    "next": "Next question ➜",
+    "finish": "See my score 🏆",
+    "result": "{score} out of {total} right",
+    "bestStreak": "Best streak: {streak} 🔥",
+    "encouragement": {
+      "perfect": "Flawless! You are a true ocean guardian 🌊",
+      "great": "Great job, the ocean can count on you! 🐬",
+      "good": "Not bad! One more round to become an expert 🐢",
+      "tryAgain": "Every round teaches you something for the ocean. Play again? 🐙"
+    },
+    "replay": "Play again 🔁",
+    "close": "Close the quiz"
+  },
+  "labels": {
+    "produits": {
+      "creme-solaire": "Sunscreen",
+      "creme-hydratante": "Moisturiser",
+      "maquillage": "Make-up",
+      "parfum-deodorant": "Perfume or deodorant",
+      "cigarette": "Cigarette",
+      "essence": "Petrol",
+      "engrais-pesticides": "Fertiliser or pesticides",
+      "peintures": "Paint",
+      "autre": "Other"
+    },
+    "pollution": {
+      "dechets": "Litter",
+      "mousse": "Foam",
+      "couleur-anormale": "Weird water colour",
+      "odeur": "Funny smell",
+      "hydrocarbures": "Oil"
+    },
+    "symptomes": {
+      "otite": "Ear infection",
+      "gastro-enterite": "Stomach bug",
+      "irritation-peau": "Skin irritation",
+      "aucun": "Nothing, feeling great"
+    },
+    "frequentation": {
+      "swimmers": "Swimmers",
+      "waterSports": "Water sports",
+      "fishingBoats": "Fishing boats",
+      "leisureBoats": "Leisure boats",
+      "sailingBoats": "Sailing boats"
+    }
+  },
+  "errors": {
+    "required": "This one’s required.",
+    "invalid-date": "That date doesn’t exist.",
+    "invalid-time": "Invalid time (hh:mm).",
+    "zero-duration": "A 0-minute session? Check your times.",
+    "too-long": "Over 12 h in the water? Check your times.",
+    "negative": "No negative numbers here.",
+    "not-integer": "Use a whole number.",
+    "duplicate": "You already added that.",
+    "unknown-value": "Unknown choice.",
+    "none-combined": "“Nothing” can’t go with a symptom."
+  }
+}
