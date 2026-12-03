@@ -32,3 +32,6 @@ coverage
 # Secrets
 .env
 .env.*
+
+# Vercel (lien local du projet)
+.vercel

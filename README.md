@@ -159,7 +159,7 @@ Les PDF des sujets sont exclus du dépôt par le `.gitignore`. La logique métie
 
 **Stack :** React 19, TypeScript strict, Vite, `motion` pour les animations, CSS natif avec tokens, Vitest (avec jsdom, Testing Library et fake-indexeddb), oxlint, `vite-plugin-pwa`. Ce choix permet de cumuler les deux défis : PWA hors connexion pour Eurotunnel, couverture LCOV pour Toyota. Aucune ressource n'est chargée depuis un CDN.
 
-**Prérequis :** Git, Node.js 20 ou plus récent, npm.
+**Prérequis :** Git, Node.js 22.12 ou plus récent, npm.
 
 ```bash
 git clone https://github.com/AbderahmaneYOUSFI/nuit-info-2026.git
@@ -170,6 +170,20 @@ npm run build     # build de production
 npm run preview   # sert le build (nécessaire pour tester le service worker hors connexion)
 npm run lint      # analyse statique (oxlint)
 ```
+
+### Déploiement sur Vercel
+
+La configuration est dans [`vercel.json`](vercel.json) : build Vite (`npm ci` puis `npm run build`, sortie `dist/`), Node 22.12 ou plus récent (champ `engines` de `package.json`).
+
+1. Sur [vercel.com/new](https://vercel.com/new), importer le dépôt GitHub. Vercel lit `vercel.json`, aucun réglage à changer.
+2. Chaque push sur `main` déploie en production ; chaque autre branche reçoit une URL de prévisualisation.
+
+En ligne de commande : `npx vercel` (prévisualisation) puis `npx vercel --prod`.
+
+Points réglés dans `vercel.json` :
+- **Service worker** : `sw.js`, `registerSW.js`, `index.html` et le manifeste sont servis sans cache HTTP, pour qu'une nouvelle version arrive dès la visite suivante. Les fichiers de `assets/` (noms avec hash) sont mis en cache un an.
+- **Sécurité** : politique CSP stricte (tout vient du même domaine, aucun CDN), pas d'intégration en iframe, caméra, micro et géolocalisation désactivés.
+- **Hors connexion** : à tester sur l'URL déployée (HTTPS obligatoire pour le service worker), en coupant le réseau dans les outils du navigateur après une première visite.
 
 ---
 
