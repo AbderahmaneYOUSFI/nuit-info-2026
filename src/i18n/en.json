@@ -117,8 +117,8 @@
     }
   },
   "sync": {
-    "pendingOne": "⏳ 1 session waiting to be sent",
-    "pendingMany": "⏳ {count} sessions waiting to be sent",
+    "pendingOne": "1 session waiting to be sent",
+    "pendingMany": "{count} sessions waiting to be sent",
     "syncedOne": "Your session reached Surfrider",
     "syncedMany": "Your {count} sessions reached Surfrider"
   },

@@ -117,8 +117,8 @@
     }
   },
   "sync": {
-    "pendingOne": "⏳ 1 session en attente d’envoi",
-    "pendingMany": "⏳ {count} sessions en attente d’envoi",
+    "pendingOne": "1 session en attente d’envoi",
+    "pendingMany": "{count} sessions en attente d’envoi",
     "syncedOne": "Ta session est arrivée chez Surfrider",
     "syncedMany": "Tes {count} sessions sont arrivées chez Surfrider"
   },

@@ -90,9 +90,9 @@ describe('CrossingLayer', () => {
 
   it('compte les sessions en attente d’envoi', () => {
     const { rerender } = renderLayer(state({ pending: 1 }))
-    expect(screen.getByText('⏳ 1 session en attente d’envoi')).toBeTruthy()
+    expect(screen.getByText('1 session en attente d’envoi')).toBeTruthy()
     rerender(state({ pending: 2 }))
-    expect(screen.getByText('⏳ 2 sessions en attente d’envoi')).toBeTruthy()
+    expect(screen.getByText('2 sessions en attente d’envoi')).toBeTruthy()
   })
 
   it('annonce les sessions arrivées chez Surfrider puis acquitte le message', () => {
