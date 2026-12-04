@@ -230,7 +230,7 @@ Les tests vivent à côté du code (`x.ts` et `x.test.ts`). Les consignes pour l
 
 | Membre | Rôle |
 |---|---|
-| _à compléter_ | _à compléter_ |
+| Yousfi Abderrahmane | CEO |
 
 ## Merci
 
