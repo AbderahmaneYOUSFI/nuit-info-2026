@@ -1,250 +1,240 @@
-# 🌊 Nuit de l'Info 2026 : suivi des surfeurs et de leur exposition au milieu
+<div align="center">
 
-Projet réalisé pendant la **Nuit de l'Info 2026** (nuit du 3 au 4 décembre 2026).
+<img src="docs/readme/hero.svg" alt="Surf Tracker, Nuit de l'Info 2026 : une nuit étoilée au-dessus de l'océan, une planche de surf flotte sur les vagues" width="100%">
 
-Le sujet principal est porté par **Surfrider Foundation Europe** : construire une application qui accompagne les surfeurs dans leur pratique et qui remonte à l'association des données utiles sur la qualité des eaux littorales.
+**Une nuit, une équipe, un océan à protéger.**
+Codé du coucher au lever du soleil, du 3 au 4 décembre 2026.
 
-Deux défis partenaires s'ajoutent au sujet principal :
+[Le sujet](#la-mission-de-la-nuit) · [L'app](#lapp-en-un-coup-dœil) · [Sujet Surfrider](#le-sujet-surfrider) · [Défi Eurotunnel](#le-défi-eurotunnel) · [Défi Toyota](#le-défi-toyota) · [Lancer le projet](#lancer-le-projet)
 
-| Défi | Partenaire | Thème | Documentation |
-|---|---|---|---|
-| 🚆 **Mission sous la Manche** | Getlink / Eurotunnel | Résilience et expérience utilisateur (mode hors connexion) | [Eurotunnel/README.md](Eurotunnel/README.md) |
-| 🏭 **Développez façon TPS** | Toyota Motor Manufacturing France | Sécurité, qualité, kaizen (CI + SonarCloud) | [TOYOTA/README_CLI_TOYOTA.md](TOYOTA/README_CLI_TOYOTA.md) |
+</div>
 
 ---
 
-## 📋 Sommaire
+## La mission de la nuit
 
-1. [Le sujet principal](#1-le-sujet-principal)
-2. [Ce que fait l'application](#2-ce-que-fait-lapplication)
-3. [Données collectées](#3-données-collectées)
-4. [Articulation avec les défis](#4-articulation-avec-les-défis)
-5. [Organisation du dépôt](#5-organisation-du-dépôt)
-6. [Installation et lancement](#6-installation-et-lancement)
-7. [Tests et qualité](#7-tests-et-qualité)
-8. [Conventions de travail pendant la nuit](#8-conventions-de-travail-pendant-la-nuit)
-9. [Équipe](#9-équipe)
+Un surfeur sur trois a déjà attrapé une otite, une gastro ou une irritation de la peau après une session. L'Europe ne surveille la qualité des eaux de baignade **qu'en été**. Surfrider Foundation veut une surveillance **toute l'année**, et il lui faut des données pour la réclamer.
+
+Aujourd'hui, ces données arrivent sur des **fiches papier**. Notre pari pour la nuit :
+
+> Si saisir une session est plus rapide et plus fun qu'une fiche papier, les surfeurs le feront à chaque fois.
+
+Résultat : **Surf Tracker**, une application web qui accompagne le surfeur avant, pendant et après sa session, qui marche sans réseau, et qui transforme chaque session en donnée utile pour Surfrider.
 
 ---
 
-## 1. Le sujet principal
+## L'app en un coup d'œil
 
-> Sujet complet : [LaNuitDeLInfo2026-Sujet-3-Surfeurs-2020.pdf](LaNuitDeLInfo2026-Sujet-3-Surfeurs-2020.pdf)
+<table>
+  <tr>
+    <th>Spot</th>
+    <th>Historique</th>
+    <th>Badges</th>
+  </tr>
+  <tr>
+    <td><img src="docs/captures/spot.png" alt="Fiche du spot : houle, vent, marée, verdict" width="260"></td>
+    <td><img src="docs/captures/historique.png" alt="Historique des sessions et chiffres clés" width="260"></td>
+    <td><img src="docs/captures/badges.png" alt="Tableau des badges, trois débloqués" width="260"></td>
+  </tr>
+  <tr>
+    <th>Côté Surfrider</th>
+    <th>Dans le tunnel, sans réseau</th>
+    <th>Quiz en famille (en anglais)</th>
+  </tr>
+  <tr>
+    <td><img src="docs/captures/surfrider.png" alt="Tableau de bord Surfrider avec export CSV" width="260"></td>
+    <td><img src="docs/captures/tunnel-hors-ligne.png" alt="Mode tunnel sombre, hors connexion" width="260"></td>
+    <td><img src="docs/captures/quiz.png" alt="Quiz Océan propre en anglais" width="260"></td>
+  </tr>
+</table>
 
-**Le constat.** Un tiers des surfeurs déclarent avoir déjà eu une otite, une gastro-entérite ou une irritation de la peau après une session. Les eaux littorales subissent des pollutions bactériologiques, des pollutions chimiques et des déchets. Or la surveillance européenne de ces eaux n'est obligatoire qu'en été.
-
-**Le besoin de Surfrider.** L'association demande une surveillance toute l'année. Pour appuyer cette demande, elle a besoin de données sur la pratique : fréquence des sessions, temps passé dans l'eau, observations sur le milieu. Aujourd'hui, ces données sont recueillies sur des **fiches papier** remplies par des surfeurs volontaires. C'est fastidieux et impossible à étendre à grande échelle.
-
-**Les trois enjeux fixés par le sujet :**
-
-1. **Motiver les surfeurs** à utiliser l'application à chaque session. Ils consultent déjà webcams, météo et prévisions de houle avant d'aller à l'eau : l'application doit regrouper ces informations pour éviter de multiplier les outils.
-2. **Collecter des données complètes sans freiner l'usage.** Saisir une session doit être plus rapide que la fiche papier. Il n'existe aujourd'hui aucun outil de suivi après la session, comme il en existe pour la course à pied ou le vélo.
-3. **Visualiser et exporter les données** pour le travail d'expertise de Surfrider et son plaidoyer européen sur la qualité des eaux de baignade.
-
-**Public visé :** les surfeurs réguliers, qui pratiquent plusieurs fois par mois toute l'année.
-
----
-
-## 2. Ce que fait l'application
-
-L'application est découpée en cinq écrans, accessibles par la barre d'onglets sous l'en-tête :
-
-| Écran | Ce qu'on y fait | Enjeu couvert | État |
-|---|---|---|---|
-| 🔭 **Spot** (avant la session) | Fiche du spot : houle (hauteur, période, direction), vent (offshore / onshore), prochaine marée et marées du jour, température de l'eau, verdict « fonce à l'eau ». 5 spots : Biarritz, Hossegor, Lacanau, La Torche, Wissant | Motivation (un seul outil) | ✅ avec **données de démonstration** (pas de prévisions réelles, affiché clairement) ; webcam non faite |
-| 🏄 **Saisie** (pendant / après) | Session au pouce : ville, spot, date, heures d'entrée et de sortie, durée calculée, produits utilisés, fréquentation (compteurs − / +), pollution vue, symptômes | Collecte sans friction | ✅ |
-| 📜 **Historique** | Chiffres héros animés (sessions, temps dans l'eau, spot préféré) et liste des sessions | Motivation | ✅ |
-| 🏅 **Badges** | 7 badges (première vague, 10 h dans l'eau, sentinelle, lève-tôt, surfeur d'hiver, explorateur, habitué) avec jauge de progression | Motivation | ✅ |
-| 💚 **Surfrider** | Tableau de bord : sessions par spot, pollutions les plus signalées, symptômes, temps d'exposition cumulé ; **export CSV anonymisé** (sans nom ni identifiant, protégé contre l'injection de formules) | Visualisation et export | ✅ (carte des spots non faite) |
-
-Partout : l'app marche **hors connexion** (PWA installable), est **bilingue** français / anglais, et propose le mode **« Traversée sous la Manche »** (bouton 🚆 sur le bord droit) détaillé dans [Eurotunnel/README.md](Eurotunnel/README.md).
-
-| 🔭 Spot | 📜 Historique | 🏅 Badges |
-|---|---|---|
-| ![Fiche du spot](docs/captures/spot.png) | ![Historique](docs/captures/historique.png) | ![Badges](docs/captures/badges.png) |
-| 💚 **Surfrider** | 🟣 **Tunnel, hors connexion** | 🎲 **Quiz en anglais** |
-| ![Tableau de bord Surfrider](docs/captures/surfrider.png) | ![Mode tunnel hors connexion](docs/captures/tunnel-hors-ligne.png) | ![Quiz Océan propre](docs/captures/quiz.png) |
-
-> Il n'y a pas encore de serveur : l'envoi à Surfrider est simulé (`createFakeSender`). Les sessions sont gardées dans IndexedDB et la file d'envoi se vide au retour du réseau.
+**Ce qui rend l'app agréable :**
+- un **océan en 3D** dans l'en-tête (three.js) : la houle ondule, une planche flotte et **saute à chaque session enregistrée** ;
+- des **icônes SVG** partout, pas d'emojis : le rendu est le même sur tous les téléphones ;
+- des animations douces (`motion`), coupées si l'utilisateur a demandé moins d'animations ;
+- une interface **bilingue** français / anglais, et un **thème sombre** bioluminescent.
 
 ---
 
-## 3. Données collectées
+## Le sujet Surfrider
 
-Le modèle de données reprend les champs déjà suivis par Surfrider (liste non exhaustive du sujet) :
+*Sujet principal, porté par Surfrider Foundation Europe.*
 
-**Identification du prélèvement / de la session**
-- ville, spot, nom du waterman ;
-- date, heure de début et de fin de baignade, durée (hh:mm).
+Le sujet fixe trois enjeux. Voici ce qu'on a construit pour chacun.
 
-**Le waterman (surfeur, kitesurfeur…)** : produits utilisés dans la journée
-- crème solaire, crème hydratante, maquillage, parfum ou déodorant ;
-- cigarette, essence, engrais ou pesticides, peintures, autre.
+| Enjeu du sujet | Ce qu'on a fait |
+|---|---|
+| **Motiver les surfeurs**, éviter qu'ils jonglent entre plusieurs outils | Écran **Spot** : houle, vent (offshore ou onshore), marées du jour, température de l'eau et un verdict (« Bon : fonce à l'eau ! »). Écran **Historique** avec chiffres clés. **7 badges** à débloquer : première vague, lève-tôt, surfeur d'hiver, explorateur… |
+| **Collecter des données complètes sans freiner l'usage** | Formulaire pensé pour le pouce en sortant de l'eau : durée calculée toute seule, puces à toucher, compteurs − / +, erreurs affichées à côté du champ. Tous les champs de la fiche papier Surfrider y sont. |
+| **Visualiser et exporter** pour l'expertise et le plaidoyer | Écran **Surfrider** : sessions par spot, pollutions les plus signalées, symptômes, temps d'exposition cumulé. **Export CSV anonymisé** : ni nom ni identifiant, et protégé contre l'injection de formules dans un tableur. |
 
-**Fréquentation du spot**
-- nombre de baigneurs ;
-- nombre de pratiquants d'activités nautiques ;
-- bateaux : de pêche, de loisir, à voile.
+<details>
+<summary><b>Les données collectées</b> (reprises de la fiche Surfrider)</summary>
 
-**Observations ajoutées par l'équipe**
-- pollution visible (déchets, mousse, couleur, odeur) ;
-- symptômes déclarés après la session.
+- **La session** : ville, spot, date, heure d'entrée et de sortie de l'eau, durée.
+- **Les produits du jour** : crème solaire, crème hydratante, maquillage, parfum ou déo, cigarette, essence, engrais ou pesticides, peintures, autre.
+- **La fréquentation** : baigneurs, sports nautiques, bateaux de pêche, de loisir, voiliers.
+- **Ajouté par l'équipe** : pollution visible (déchets, mousse, couleur, odeur, hydrocarbures) et symptômes après la session.
 
-> 🔒 Les données personnelles sont réduites au strict nécessaire. L'export destiné à Surfrider ne contient pas d'identité nominative.
+L'export pour Surfrider ne contient aucune donnée nominative.
 
----
+</details>
 
-## 4. Articulation avec les défis
-
-**Eurotunnel : mode « Traversée sous la Manche ».** Un surfeur est souvent sur une plage où le réseau passe mal. Le mode hors connexion exigé par Eurotunnel sert donc aussi directement le sujet principal : une session saisie sans réseau est stockée en local puis envoyée au retour de la connexion. Détails dans [Eurotunnel/README.md](Eurotunnel/README.md).
-
-**Toyota : qualité continue.** Ce dépôt est branché sur la CI Toyota. Chaque push sur `main` déclenche tests, couverture, analyse SonarCloud et scan des dépendances. Mise en place pas à pas dans [TOYOTA/README_CLI_TOYOTA.md](TOYOTA/README_CLI_TOYOTA.md).
+**Encore à faire après la nuit :** de vraies prévisions de houle (l'écran Spot affiche des données de démonstration, et le dit clairement), la webcam du spot, une carte des spots et un vrai serveur de réception (l'envoi à Surfrider est simulé).
 
 ---
 
-## 5. Organisation du dépôt
+## Le défi Eurotunnel
+
+*« Mission sous la Manche », porté par Getlink / Eurotunnel.*
+
+<img src="docs/readme/eurotunnel.svg" alt="Un Shuttle traverse le tunnel sous la Manche : le réseau disparaît, l'app continue de marcher" width="100%">
+
+**Notre idée :** un surfeur sur une plage vit la même chose qu'un passager dans le tunnel. Le réseau passe mal ou pas du tout. Le mode hors connexion demandé par Eurotunnel n'est donc pas un gadget à part : **il sert directement le sujet Surfrider**.
+
+| Ce que demande le défi | Ce qu'on a fait |
+|---|---|
+| Rester utilisable sans réseau | PWA installable : tout le build est en cache dès la première visite (service worker), océan 3D et polices compris. Aucune ressource ne vient d'un CDN. |
+| Garder les fonctions essentielles | La saisie d'une session marche hors ligne. La session est gardée dans **IndexedDB**, mise dans une file d'envoi, puis envoyée toute seule au retour du réseau. |
+| Des messages clairs | Un bandeau indique l'état du réseau : « Connexion faible » ou « Hors connexion : l'app continue de marcher », et le nombre de sessions en attente. L'état est vérifié par une vraie requête, pas seulement `navigator.onLine`. |
+| Réagir aux événements de la traversée | **Remous** : l'écran tremble et la houle 3D grossit. **Tunnel** : thème sombre. **Contrôle britannique** : l'app passe en anglais. **Retour en France** : retour au français. **Pause en famille** : le quiz s'ouvre. |
+| Une activité pour les familles | **Quiz « Océan propre »** : 21 questions pour les enfants (8 tirées au sort par partie), en français et en anglais, avec un mode « défi bilingue » (question dans une langue, réponses dans l'autre). Jouable sans réseau. |
+
+**Pour la démo :** le bouton jaune en forme de train, sur le bord droit, ouvre un panneau qui lance une traversée complète (Coquelles → Folkestone ou l'inverse, accélérée), déclenche chaque événement à la main et force l'état du réseau. Détails techniques dans [Eurotunnel/README.md](Eurotunnel/README.md).
+
+---
+
+## Le défi Toyota
+
+*« Développez façon TPS », porté par Toyota Motor Manufacturing France.*
+
+<img src="docs/readme/toyota.svg" alt="Les commits passent sur un tapis roulant sous le portique du Quality Gate, qui s'allume en vert" width="100%">
+
+Toyota ne note pas les fonctionnalités, mais la **discipline de production**. Chaque push sur `main` passe dans l'usine qualité Toyota : tests, couverture, analyse SonarCloud, scan des dépendances et régularité des commits.
+
+### Ce qu'on a mis en place
+
+| Exigence | Où on en est |
+|---|---|
+| Couverture d'au moins 60 % | **99 %** de couverture, **446 tests** (Vitest + Testing Library). La logique métier de `src/domain/` est testée à 100 %. |
+| Quality Gate SonarCloud vert | Vert depuis 22 h 52, à un scan près (voir Jidoka ci-dessous). Les promesses non attendues sont marquées (`void`) pour ne pas créer de « bug » Sonar, et les données répétitives (questions, traductions) sont en JSON pour éviter la duplication. |
+| Au moins 20 commits réguliers | **Plus de 50 commits**, petits, au format Conventional Commits en français, chacun avec ses tests. |
+| Aucune vulnérabilité haute ou critique | `npm audit` : aucune vulnérabilité haute ou critique. Chaque nouvelle dépendance est justifiée et sa version est fixée. |
+| Jidoka : rouge, on arrête et on corrige | À 23 h 50, un scan est passé au rouge (deux fichiers oubliés dans un commit). Le commit de correction est parti dans la minute, avant toute nouvelle fonctionnalité. |
+| Fichier d'appel non modifié | `.github/workflows/appeler-tps-challenge.yml` est la copie exacte du bot, exclue de Prettier. |
+
+**Comment on a tenu le rythme :** avant chaque commit, `npm run lint && npm test && npm run build`. Plusieurs agents de code travaillaient en parallèle, chacun dans son dossier (domaine, interface, hors connexion), et une seule session vérifiait, committait et poussait, un changement logique à la fois.
+
+### Le point bloquant
+
+**1. Le contrôle de conformité nous a rejetés pendant 24 minutes (résolu).**
+Nos **6 premiers scans** (de 22 h 28 à 22 h 45) ont échoué à l'étape « Jidoka : contrôle de conformité », avec le message :
 
 ```text
-nuit_info/
-├── README.md                                   ← ce fichier
-├── AGENTS.md / CLAUDE.md                       ← consignes pour les agents de code
-├── LaNuitDeLInfo2026-Sujet-3-Surfeurs-2020.pdf ← sujet principal (Surfrider, non versionné)
-├── index.html                                  ← point d'entrée Vite
-├── package.json / package-lock.json            ← dépendances et scripts npm
-├── vite.config.ts                              ← Vite, PWA (vite-plugin-pwa) et Vitest (couverture v8 / LCOV)
-├── public/                                     ← favicon et icônes PWA (générées en local)
-├── src/
-│   ├── main.tsx                                ← montage React (LanguageProvider, polices auto-hébergées)
-│   ├── App.tsx (+ App.test.tsx)                ← en-tête, onglets, écrans, couche Eurotunnel
-│   ├── domain/                                 ← logique métier pure, testée à 100 %
-│   │   ├── session.ts                          ← durée d'une session (hh:mm, passage de minuit)
-│   │   ├── surfSession.ts                      ← modèle Surfrider et validation du brouillon
-│   │   ├── sessionStats.ts                     ← résumé : nombre, temps total, spot préféré
-│   │   ├── badges.ts                           ← badges et progression
-│   │   └── exportCsv.ts                        ← export CSV anonymisé (RFC 4180)
-│   ├── features/
-│   │   ├── session/                            ← formulaire de saisie au pouce
-│   │   ├── spot/                               ← fiche du spot (spots.json de démo, houle, vent, marée)
-│   │   ├── history/                            ← historique et chiffres héros
-│   │   ├── badges/                             ← tableau des badges
-│   │   ├── surfrider/                          ← tableau de bord et téléchargement du CSV
-│   │   ├── navigation/                         ← barre d'onglets
-│   │   ├── crossing/                           ← bandeau réseau, panneau de démo 🚆, messages, useEurotunnel
-│   │   └── quiz/                               ← quiz « Océan propre » (questions.json, logique, écran)
-│   ├── offline/                                ← défi Eurotunnel
-│   │   ├── networkStatus.ts / useNetworkStatus ← état réseau (en ligne, dégradé, hors connexion)
-│   │   ├── syncQueue.ts / syncEngine.ts        ← file d'envoi pure et vidage ordonné
-│   │   ├── storage.ts / indexedDbStorage.ts    ← stockage (mémoire en test, IndexedDB dans l'app)
-│   │   ├── useSync.ts / useStoredSessions.ts   ← hooks de synchronisation et de lecture
-│   │   └── crossing/                           ← scénario de la traversée, useCrossing, remous
-│   ├── i18n/                                   ← fr.json / en.json, typage, LanguageProvider, useT
-│   ├── ui/                                     ← vague, puces, compteur, bouton, bulles, tremblement
-│   ├── styles/                                 ← tokens CSS (thème clair et tunnel), transitions motion
-│   └── test/setup.ts                           ← configuration des tests
-├── Eurotunnel/
-│   ├── README.md                               ← défi « Mission sous la Manche »
-│   └── Eurotunnel-Nuit de l_informatique.pdf   ← énoncé du défi (non versionné)
-├── TOYOTA/
-│   ├── README_CLI_TOYOTA.md                    ← défi « Développez façon TPS »
-│   └── TOYOTA - Nuit de l_informatique.pdf     ← énoncé du défi (non versionné)
-└── .github/workflows/
-    └── appeler-tps-challenge.yml               ← fichier d'appel Toyota (NE PAS MODIFIER)
+Aucun fichier d'inscription trouvé pour l'équipe '(CLUBBIZARRE × AWAVE × AKIIRRAN.MP3)²'
 ```
 
-Les PDF des sujets sont exclus du dépôt par le `.gitignore`. La logique métier va dans `src/domain/`, à côté de ses tests `*.test.ts`.
+Notre inscription était pourtant validée, et le fichier d'appel était la copie exacte du bot. On a cherché la cause dans le code des organisateurs : notre nom d'équipe contient des caractères non ASCII (`×`, `²`), et **deux scripts ne calculent pas le nom de fichier de l'équipe de la même façon**.
+
+| Script des organisateurs | Méthode | Le `×` devient | Fichier obtenu |
+|---|---|---|---|
+| Inscription (`inscription.yml`, `tr`) | octet par octet | 2 tirets (le `×` fait 2 octets en UTF-8) | `clubbizarre----awave----…` |
+| Contrôle (`conformite.py`, `re.sub`) | caractère par caractère | 1 tiret | `clubbizarre---awave---…` |
+
+On a ouvert l'[issue #96](https://github.com/Haingue/nuitdelinfo2026/issues/96) avec le diagnostic. Les organisateurs ont renommé notre fichier d'équipe et **tous les scans sont verts depuis**. Le bug concernait toutes les équipes dont le nom contient un accent ou un caractère spécial.
+
+**2. Une vulnérabilité SonarCloud sur un fichier qu'on n'a pas le droit de toucher (accepté par les organisateurs).**
+SonarCloud signale le fichier d'appel imposé par Toyota : il référence le workflow par un tag (`quality.yml@v1`) et non par un SHA de commit. Cette seule alerte fait passer la note de sécurité à C et donc le Quality Gate au rouge. Modifier le fichier disqualifie, et ajouter une exclusion SonarCloud est interdit. On a donc marqué l'alerte **« Accepted » avec une justification**, sans aucune exclusion. L'organisateur a confirmé dans l'issue #96 que c'était la bonne démarche (le tag `v1` lui permet de mettre à jour les scripts de toutes les équipes).
+
+**3. La protection de `main` demandée est incompatible avec le workflow (encore ouvert).**
+Le règlement demande une branche `main` dont le merge est bloqué si le Quality Gate est rouge. Or le workflow Toyota ne se lance **que sur un push vers `main`**, jamais sur une pull request. Rendre ce check obligatoire bloquerait nos push directs sur `main`, et une pull request attendrait un check qui ne vient jamais. On a donc protégé `main` contre les force-push et la suppression, sans check obligatoire, en attendant la configuration attendue par les organisateurs.
 
 ---
 
-## 6. Installation et lancement
+## Lancer le projet
 
-**Stack :** React 19, TypeScript strict, Vite, `motion` pour les animations, CSS natif avec tokens, Vitest (avec jsdom, Testing Library et fake-indexeddb), oxlint, `vite-plugin-pwa`. Ce choix permet de cumuler les deux défis : PWA hors connexion pour Eurotunnel, couverture LCOV pour Toyota. Aucune ressource n'est chargée depuis un CDN.
+**Stack :** React 19, TypeScript strict, Vite, `motion`, three.js, icônes Lucide, CSS natif avec tokens, Vitest + Testing Library + jsdom, oxlint, `vite-plugin-pwa`. Polices auto-hébergées (Fredoka, Nunito).
 
 **Prérequis :** Git, Node.js 22.12 ou plus récent, npm.
 
 ```bash
 git clone https://github.com/AbderahmaneYOUSFI/nuit-info-2026.git
 cd nuit-info-2026
-npm ci            # installe les dépendances à partir du lockfile
-npm run dev       # serveur de développement
+npm ci            # dépendances depuis le lockfile
+npm run dev       # http://localhost:5173
+npm test          # tests (la commande lancée par la CI Toyota)
+npm run coverage  # couverture v8 + LCOV
+npm run lint      # oxlint
 npm run build     # build de production
-npm run preview   # sert le build (nécessaire pour tester le service worker hors connexion)
-npm run lint      # analyse statique (oxlint)
+npm run preview   # sert le build : nécessaire pour tester le hors connexion
 ```
 
-### Déploiement sur Vercel
+> Le service worker n'est actif qu'avec `npm run build && npm run preview`. Pour tester le hors connexion : ouvrir l'app une fois, puis couper le réseau dans les outils du navigateur.
 
-La configuration est dans [`vercel.json`](vercel.json) : build Vite (`npm ci` puis `npm run build`, sortie `dist/`), Node 22.12 ou plus récent (champ `engines` de `package.json`).
+<details>
+<summary><b>Déploiement sur Vercel</b></summary>
 
-1. Sur [vercel.com/new](https://vercel.com/new), importer le dépôt GitHub. Vercel lit `vercel.json`, aucun réglage à changer.
-2. Chaque push sur `main` déploie en production ; chaque autre branche reçoit une URL de prévisualisation.
+Tout est dans [`vercel.json`](vercel.json) : `npm ci` puis `npm run build`, sortie `dist/`, Node 22.12 ou plus récent.
 
-En ligne de commande : `npx vercel` (prévisualisation) puis `npx vercel --prod`.
+1. Sur [vercel.com/new](https://vercel.com/new), importer le dépôt GitHub. Aucun réglage à changer.
+2. Chaque push sur `main` déploie en production, chaque autre branche reçoit une URL de prévisualisation.
 
-Points réglés dans `vercel.json` :
+En ligne de commande : `npx vercel`, puis `npx vercel --prod`.
+
 - **Service worker** : `sw.js`, `registerSW.js`, `index.html` et le manifeste sont servis sans cache HTTP, pour qu'une nouvelle version arrive dès la visite suivante. Les fichiers de `assets/` (noms avec hash) sont mis en cache un an.
-- **Sécurité** : politique CSP stricte (tout vient du même domaine, aucun CDN), pas d'intégration en iframe, caméra, micro et géolocalisation désactivés.
-- **Hors connexion** : à tester sur l'URL déployée (HTTPS obligatoire pour le service worker), en coupant le réseau dans les outils du navigateur après une première visite.
+- **Sécurité** : politique CSP stricte (tout vient du même domaine), pas d'intégration en iframe, caméra, micro et géolocalisation désactivés.
 
----
+</details>
 
-## 7. Tests et qualité
+<details>
+<summary><b>Organisation du code</b></summary>
 
-```bash
-npm test                                                                 # tests unitaires (vitest run)
-npm run test:watch                                                       # tests en mode watch pendant le développement
-npm test -- --coverage --coverage.provider=v8 --coverage.reporter=lcov   # couverture, comme la CI Toyota
-npm audit --audit-level=high                                             # vulnérabilités des dépendances
+```text
+src/
+├── domain/      logique métier pure, testée à 100 % : modèle Surfrider, validation, durée, statistiques, badges, export CSV
+├── features/
+│   ├── session/     formulaire de saisie au pouce
+│   ├── spot/        fiche du spot (données de démo)
+│   ├── history/     historique et chiffres clés
+│   ├── badges/      tableau des badges
+│   ├── surfrider/   tableau de bord et export CSV
+│   ├── navigation/  barre d'onglets
+│   ├── crossing/    bandeau réseau, panneau de démo, traversée (Eurotunnel)
+│   └── quiz/        quiz « Océan propre » (questions.json)
+├── offline/     service worker, IndexedDB, file d'envoi, état réseau, scénario de la traversée
+├── i18n/        fr.json / en.json et hook de traduction
+├── ui/          composants partagés : icônes, puces, compteur, vague, océan 3D (ocean3d/)
+└── styles/      tokens CSS (thème clair et thème tunnel), transitions
 ```
 
-Objectifs fixés par le défi Toyota :
-- **couverture d'au moins 60 %** ;
-- **Quality Gate SonarCloud vert** à chaque push ;
-- aucune vulnérabilité critique ou haute.
+Les tests vivent à côté du code (`x.ts` et `x.test.ts`). Les consignes pour les agents de code sont dans [AGENTS.md](AGENTS.md).
+
+</details>
+
+<details>
+<summary><b>Nos règles pendant la nuit</b></summary>
+
+- Petits commits fréquents, directement sur `main`, chacun avec ses tests.
+- Messages au format [Conventional Commits](https://www.conventionalcommits.org/fr/) : `feat(session): …`, `fix: …`, `docs: …`.
+- Un scan rouge se corrige dans le commit suivant, avant toute nouvelle fonctionnalité.
+- On ne touche jamais au fichier d'appel Toyota, on n'ajoute jamais d'exclusion SonarCloud, on ne committe jamais de secret.
+- Pas de `any`, pas de `@ts-ignore`, pas de ressource chargée depuis un CDN.
+
+</details>
 
 ---
 
-## 8. Conventions de travail pendant la nuit
+## L'équipe
 
-- **Petits commits fréquents**, au moins 20 sur la nuit et répartis régulièrement. Un test accompagne chaque nouvelle fonctionnalité.
-- Messages de commit au format [Conventional Commits](https://www.conventionalcommits.org/fr/) : `feat:`, `fix:`, `test:`, `docs:`, `chore:`.
-- Si le Quality Gate passe au rouge, **on corrige dans le commit suivant** avant d'ajouter quoi que ce soit.
-- On ne touche **jamais** au fichier `.github/workflows/appeler-tps-challenge.yml`.
-- On ne committe **jamais** de secret (`SONAR_TOKEN`, clés d'API).
-
-### Suivi d'avancement
-
-- [x] Dépôt public créé
-- [x] Dépôt branché sur la CI Toyota (SonarCloud, inscription, fichier d'appel)
-- [x] Squelette de l'application et premier test
-- [x] Saisie d'une session de surf
-- [x] Produits utilisés et fréquentation du spot
-- [x] Observations de pollution et symptômes
-- [x] Historique et statistiques personnelles
-- [x] Badges de motivation
-- [x] Fiche du spot (données de démonstration)
-- [x] Tableau de bord et export pour Surfrider
-- [x] Mode « Traversée sous la Manche » (hors connexion et événements)
-- [x] Activité familiale hors connexion (quiz)
-- [x] Interface bilingue français / anglais
-- [ ] Prévisions réelles (houle, vent, marée) et webcam du spot
-- [ ] Carte des spots côté Surfrider
-- [ ] Vrai serveur de réception des sessions (l'envoi est simulé)
-
----
-
-## 9. Équipe
+**(CLUBBIZARRE × AWAVE × AKIIRRAN.MP3)²**
 
 | Membre | Rôle |
 |---|---|
 | _à compléter_ | _à compléter_ |
 
-**Nom d'équipe (inscription Nuit de l'Info et Toyota) :** _à compléter_
+## Merci
 
----
-
-## Remerciements
-
-- **Surfrider Foundation Europe**, association qui agit depuis 1990 pour la protection de l'océan et de ses usagers ([surfrider.eu](https://www.surfrider.eu)).
-- **Getlink / Eurotunnel** et l'IUT du Littoral Côte d'Opale pour le défi « Mission sous la Manche ».
-- **Toyota Motor Manufacturing France** et l'UPHF / INSA Hauts-de-France pour le défi « Développez façon TPS ».
-- Le bureau de la **Nuit de l'Info** et ses partenaires.
+- **Surfrider Foundation Europe**, qui protège l'océan et ses usagers depuis 1990 ([surfrider.eu](https://www.surfrider.eu)).
+- **Getlink / Eurotunnel** et l'IUT du Littoral Côte d'Opale, pour la « Mission sous la Manche ».
+- **Toyota Motor Manufacturing France** et l'UPHF / INSA Hauts-de-France, pour « Développez façon TPS ».
+- Le bureau de la **Nuit de l'Info**, ses partenaires, et le café.

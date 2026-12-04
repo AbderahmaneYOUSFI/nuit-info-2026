@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-labelledby="t d">
+  <title id="t">La traversée sous la Manche</title>
+  <desc id="d">Un Shuttle part de Coquelles, plonge dans le tunnel sous la mer où le réseau disparaît, puis ressort à Folkestone.</desc>
+  <defs>
+    <linearGradient id="mer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0091b0"/>
+      <stop offset="1" stop-color="#062a40"/>
+    </linearGradient>
+    <clipPath id="cadre"><rect width="1200" height="260" rx="24"/></clipPath>
+  </defs>
+  <style>
+    .train { animation: roule 9s cubic-bezier(.45,0,.55,1) infinite; }
+    @keyframes roule { 0% { transform: translateX(-260px); } 100% { transform: translateX(1220px); } }
+    .nuit { animation: assombrit 9s linear infinite; }
+    @keyframes assombrit { 0%, 18% { opacity: 0; } 30%, 70% { opacity: 0.55; } 82%, 100% { opacity: 0; } }
+    .wifi { animation: reseau 9s steps(1) infinite; }
+    @keyframes reseau { 0%, 24% { opacity: 1; } 25%, 75% { opacity: 0; } 76%, 100% { opacity: 1; } }
+    .horsligne { animation: horsligne 9s steps(1) infinite; }
+    @keyframes horsligne { 0%, 24% { opacity: 0; } 25%, 75% { opacity: 1; } 76%, 100% { opacity: 0; } }
+    .vague { animation: derive 10s linear infinite; }
+    @keyframes derive { from { transform: translateX(0); } to { transform: translateX(-300px); } }
+    .lieu { font: 800 20px 'Nunito', 'Trebuchet MS', 'Segoe UI', sans-serif; fill: #06283d; }
+    .etat { font: 800 18px 'Nunito', 'Trebuchet MS', 'Segoe UI', sans-serif; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .nuit, .horsligne { opacity: 0; } }
+  </style>
+  <g clip-path="url(#cadre)">
+    <rect width="1200" height="260" fill="#e6f7ff"/>
+    <!-- Côtes -->
+    <path d="M0 95 H210 L250 125 V260 H0 Z" fill="#9fd9a8"/>
+    <path d="M1200 95 H990 L950 125 V260 H1200 Z" fill="#9fd9a8"/>
+    <text class="lieu" x="24" y="80">Coquelles</text>
+    <text class="lieu" x="1176" y="80" text-anchor="end">Folkestone</text>
+    <!-- Mer -->
+    <rect x="250" y="110" width="700" height="150" fill="url(#mer)"/>
+    <g class="vague">
+      <path fill="#00a6c8" d="M250 112 Q275 100 300 112 T350 112 T400 112 T450 112 T500 112 T550 112 T600 112 T650 112 T700 112 T750 112 T800 112 T850 112 T900 112 T950 112 T1000 112 T1050 112 T1100 112 T1150 112 T1200 112 T1250 112 V122 H250 Z"/>
+    </g>
+    <!-- Tunnel -->
+    <path d="M0 200 H200 Q260 200 300 225 H900 Q940 200 1000 200 H1200" fill="none" stroke="#47657d" stroke-width="44" stroke-linejoin="round" opacity="0.35"/>
+    <path d="M0 200 H200 Q260 200 300 225 H900 Q940 200 1000 200 H1200" fill="none" stroke="#06283d" stroke-width="2" stroke-dasharray="10 8" opacity="0.4"/>
+    <!-- Shuttle -->
+    <g class="train">
+      <g transform="translate(0 196)">
+        <rect x="0" y="-16" width="70" height="26" rx="8" fill="#ffffff" stroke="#06283d" stroke-width="2.5"/>
+        <rect x="74" y="-16" width="70" height="26" rx="5" fill="#ffffff" stroke="#06283d" stroke-width="2.5"/>
+        <rect x="148" y="-16" width="80" height="26" rx="5" fill="#ff5d73" stroke="#06283d" stroke-width="2.5"/>
+        <path d="M228 -16 h10 q16 0 20 26 h-30 z" fill="#ff5d73" stroke="#06283d" stroke-width="2.5"/>
+        <rect x="8" y="-10" width="16" height="10" rx="2" fill="#bfeeff"/>
+        <rect x="30" y="-10" width="16" height="10" rx="2" fill="#bfeeff"/>
+        <rect x="82" y="-10" width="16" height="10" rx="2" fill="#bfeeff"/>
+        <rect x="104" y="-10" width="16" height="10" rx="2" fill="#bfeeff"/>
+        <rect x="160" y="-10" width="16" height="10" rx="2" fill="#bfeeff"/>
+        <rect x="190" y="-10" width="16" height="10" rx="2" fill="#bfeeff"/>
+      </g>
+    </g>
+    <!-- Mode tunnel : l'écran s'assombrit -->
+    <rect class="nuit" width="1200" height="260" fill="#031a29"/>
+    <!-- État du réseau -->
+    <g transform="translate(600 40)">
+      <rect x="-150" y="-22" width="300" height="44" rx="22" fill="#ffffff" stroke="#06283d" stroke-width="2"/>
+      <g class="wifi">
+        <circle cx="-110" cy="0" r="7" fill="#1fb88a"/>
+        <text class="etat" x="-92" y="6" fill="#06283d">En ligne</text>
+      </g>
+      <g class="horsligne">
+        <circle cx="-110" cy="0" r="7" fill="#ff5d73"/>
+        <text class="etat" x="-92" y="6" fill="#06283d">Hors connexion, ça marche</text>
+      </g>
+    </g>
+  </g>
+</svg>

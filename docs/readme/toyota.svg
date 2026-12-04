@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-labelledby="t d">
+  <title id="t">La ligne de production du code</title>
+  <desc id="d">Des commits avancent sur un tapis roulant et passent sous le portique du Quality Gate, qui s'allume en vert.</desc>
+  <defs>
+    <clipPath id="cadre"><rect width="1200" height="260" rx="24"/></clipPath>
+    <pattern id="rouleaux" width="40" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="20" cy="10" r="7" fill="#47657d"/>
+      <circle cx="20" cy="10" r="2.5" fill="#e6f7ff"/>
+    </pattern>
+  </defs>
+  <style>
+    .colis { animation: avance 8s linear infinite; }
+    .c2 { animation-delay: -2s; } .c3 { animation-delay: -4s; } .c4 { animation-delay: -6s; }
+    @keyframes avance { from { transform: translateX(-160px); } to { transform: translateX(1240px); } }
+    .feu { animation: feu 2s ease-in-out infinite; }
+    @keyframes feu { 0%, 100% { fill: #1fb88a; } 50% { fill: #7cf0c4; } }
+    .tapis { animation: tapis 1s linear infinite; }
+    @keyframes tapis { from { transform: translateX(0); } to { transform: translateX(40px); } }
+    .etiquette { font: 800 15px 'Nunito', 'Trebuchet MS', 'Segoe UI', sans-serif; fill: #06283d; }
+    .portique { font: 800 18px 'Nunito', 'Trebuchet MS', 'Segoe UI', sans-serif; fill: #ffffff; letter-spacing: 1px; }
+    .legende { font: 700 17px 'Nunito', 'Trebuchet MS', 'Segoe UI', sans-serif; fill: #47657d; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <g clip-path="url(#cadre)">
+    <rect width="1200" height="260" fill="#f2fbff"/>
+    <!-- Tapis roulant -->
+    <rect x="0" y="178" width="1200" height="26" fill="#0e4a6b"/>
+    <g class="tapis"><rect x="-40" y="181" width="1280" height="20" fill="url(#rouleaux)"/></g>
+    <!-- Commits -->
+    <g class="colis"><rect x="0" y="130" width="120" height="48" rx="10" fill="#ffc145" stroke="#06283d" stroke-width="2.5"/><text class="etiquette" x="60" y="160" text-anchor="middle">feat + test</text></g>
+    <g class="colis c2"><rect x="0" y="130" width="120" height="48" rx="10" fill="#bfeeff" stroke="#06283d" stroke-width="2.5"/><text class="etiquette" x="60" y="160" text-anchor="middle">fix</text></g>
+    <g class="colis c3"><rect x="0" y="130" width="120" height="48" rx="10" fill="#ffc145" stroke="#06283d" stroke-width="2.5"/><text class="etiquette" x="60" y="160" text-anchor="middle">feat + test</text></g>
+    <g class="colis c4"><rect x="0" y="130" width="120" height="48" rx="10" fill="#c8f2df" stroke="#06283d" stroke-width="2.5"/><text class="etiquette" x="60" y="160" text-anchor="middle">refactor</text></g>
+    <!-- Portique Quality Gate -->
+    <rect x="560" y="60" width="22" height="144" fill="#06283d"/>
+    <rect x="718" y="60" width="22" height="144" fill="#06283d"/>
+    <rect x="550" y="40" width="200" height="50" rx="12" fill="#06283d"/>
+    <text class="portique" x="636" y="72" text-anchor="middle">QUALITY GATE</text>
+    <circle class="feu" cx="728" cy="65" r="11"/>
+    <!-- Légende -->
+    <text class="legende" x="24" y="242">Chaque push sur main : tests, couverture, SonarCloud, dépendances</text>
+    <text class="legende" x="1176" y="242" text-anchor="end">Rouge ? On corrige au commit suivant.</text>
+  </g>
+</svg>

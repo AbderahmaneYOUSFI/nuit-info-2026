@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-labelledby="t d">
+  <title id="t">Surf Tracker, Nuit de l'Info 2026</title>
+  <desc id="d">Une nuit étoilée au-dessus de l'océan : la lune brille, les vagues défilent et une planche de surf flotte.</desc>
+  <defs>
+    <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#031a29"/>
+      <stop offset="0.6" stop-color="#0e4a6b"/>
+      <stop offset="1" stop-color="#0091b0"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop offset="0" stop-color="#fff3d6" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#fff3d6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="filante" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <clipPath id="cadre"><rect width="1200" height="420" rx="28"/></clipPath>
+    <mask id="croissant">
+      <rect width="1200" height="420" fill="#fff"/>
+      <circle cx="978" cy="82" r="34" fill="#000"/>
+    </mask>
+  </defs>
+  <style>
+    .etoile { fill: #e6f7ff; animation: scintille 3s ease-in-out infinite; }
+    .e2 { animation-delay: -0.8s; } .e3 { animation-delay: -1.6s; } .e4 { animation-delay: -2.3s; }
+    @keyframes scintille { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+    .halo { animation: respire 5s ease-in-out infinite; transform-origin: 960px 95px; }
+    @keyframes respire { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+    .filante { animation: file 7s linear infinite; }
+    @keyframes file { 0%, 82% { transform: translate(0, 0); opacity: 0; } 85% { opacity: 1; } 100% { transform: translate(-520px, 170px); opacity: 0; } }
+    .vague { animation: derive linear infinite; }
+    .v1 { animation-duration: 18s; } .v2 { animation-duration: 12s; } .v3 { animation-duration: 8s; }
+    @keyframes derive { from { transform: translateX(0); } to { transform: translateX(-600px); } }
+    .planche { animation: flotte 3.2s ease-in-out infinite; transform-origin: 600px 330px; }
+    @keyframes flotte { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
+    .titre { font: 700 92px 'Fredoka', 'Arial Rounded MT Bold', 'Trebuchet MS', 'Segoe UI', sans-serif; fill: #ffffff; letter-spacing: -1px; }
+    .sous-titre { font: 700 26px 'Nunito', 'Trebuchet MS', 'Segoe UI', sans-serif; fill: #bfeeff; }
+    .pastille { font: 800 17px 'Nunito', 'Trebuchet MS', 'Segoe UI', sans-serif; fill: #06283d; letter-spacing: 1.5px; }
+    .apparait { animation: monte 1.2s cubic-bezier(.2,.9,.3,1.2) both; }
+    .ap2 { animation-delay: 0.25s; } .ap3 { animation-delay: 0.5s; }
+    @keyframes monte { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <g clip-path="url(#cadre)">
+    <rect width="1200" height="420" fill="url(#ciel)"/>
+
+    <g>
+      <circle class="etoile" cx="90" cy="60" r="2.2"/>
+      <circle class="etoile e2" cx="180" cy="130" r="1.6"/>
+      <circle class="etoile e3" cx="260" cy="45" r="2.6"/>
+      <circle class="etoile e4" cx="350" cy="105" r="1.8"/>
+      <circle class="etoile e2" cx="430" cy="35" r="1.5"/>
+      <circle class="etoile" cx="520" cy="80" r="2"/>
+      <circle class="etoile e3" cx="690" cy="40" r="1.7"/>
+      <circle class="etoile e4" cx="760" cy="120" r="2.3"/>
+      <circle class="etoile" cx="840" cy="55" r="1.5"/>
+      <circle class="etoile e2" cx="1080" cy="160" r="2"/>
+      <circle class="etoile e3" cx="1130" cy="50" r="1.6"/>
+      <circle class="etoile e4" cx="60" cy="175" r="1.6"/>
+      <circle class="etoile" cx="1010" cy="200" r="1.4"/>
+    </g>
+
+    <circle class="halo" cx="960" cy="95" r="95" fill="url(#halo)"/>
+    <circle cx="960" cy="95" r="38" fill="#fff3d6" mask="url(#croissant)"/>
+
+    <g class="filante">
+      <line x1="1040" y1="30" x2="1140" y2="0" stroke="url(#filante)" stroke-width="3" stroke-linecap="round" transform="rotate(-8 1090 15)"/>
+    </g>
+
+    <g transform="translate(0 0)">
+      <text class="titre apparait" x="600" y="190" text-anchor="middle">Surf Tracker</text>
+      <text class="sous-titre apparait ap2" x="600" y="235" text-anchor="middle">Tes sessions de surf, la santé de l'océan</text>
+      <g class="apparait ap3">
+        <rect x="430" y="256" width="340" height="36" rx="18" fill="#ffc145"/>
+        <text class="pastille" x="600" y="280" text-anchor="middle">NUIT DE L'INFO 2026</text>
+      </g>
+    </g>
+
+    <g class="vague v1" opacity="0.45">
+      <path fill="#00a6c8" d="M0 330 Q75 305 150 330 T300 330 T450 330 T600 330 T750 330 T900 330 T1050 330 T1200 330 T1350 330 T1500 330 T1650 330 T1800 330 V420 H0 Z"/>
+    </g>
+
+    <g class="planche">
+      <ellipse cx="600" cy="330" rx="92" ry="13" fill="#ffc145"/>
+      <ellipse cx="600" cy="326" rx="84" ry="7" fill="#ffd57a"/>
+      <line x1="522" y1="329" x2="678" y2="329" stroke="#ff5d73" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <g class="vague v2" opacity="0.75">
+      <path fill="#007f99" d="M0 352 Q100 330 200 352 T400 352 T600 352 T800 352 T1000 352 T1200 352 T1400 352 T1600 352 T1800 352 V420 H0 Z"/>
+    </g>
+    <g class="vague v3">
+      <path fill="#f2fbff" d="M0 385 Q50 370 100 385 T200 385 T300 385 T400 385 T500 385 T600 385 T700 385 T800 385 T900 385 T1000 385 T1100 385 T1200 385 T1300 385 T1400 385 T1500 385 T1600 385 T1700 385 T1800 385 V420 H0 Z"/>
+    </g>
+  </g>
+</svg>
